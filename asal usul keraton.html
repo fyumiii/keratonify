@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kerajaan Mataram — Pelajari · Keratonify</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink:        '#0F0E17',
+          gold:       '#C9A84C',
+          'gold-light':'#E2C47A',
+          sienna:     '#8B3A2A',
+          cream:      '#FBF7F0',
+          mid:        '#5A5468',
+        },
+        fontFamily: {
+          playfair: ['"Playfair Display"', 'serif'],
+          outfit:   ['Outfit', 'sans-serif'],
+        },
+      }
+    }
+  }
+</script>
+<style>
+  :root {
+    --ink:        #0F0E17;
+    --gold:       #C9A84C;
+    --gold-light: #E2C47A;
+    --gold-pale:  rgba(201,168,76,0.10);
+    --sienna:     #8B3A2A;
+    --cream:      #FBF7F0;
+    --mid:        #5A5468;
+    --border-gold: rgba(201,168,76,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--ink);
+    color: #fff;
+    overflow-x: hidden;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--ink); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* ── Navbar ─────────────────────────────────────── */
+  #nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    transition: all 0.35s ease;
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 5%;
+    transition: padding 0.3s;
+  }
+  #nav.scrolled .nav-inner {
+    padding: 0.9rem 5%;
+    background: rgba(15,14,23,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .logo-mark {
+    width: 36px; height: 36px;
+    background: var(--gold);
+    border-radius: 6px;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700;
+    color: #fff; letter-spacing: 0.5px;
+  }
+  .logo-text span { color: var(--gold); }
+  .nav-links { display: flex; align-items: center; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.875rem; font-weight: 500;
+    color: rgba(255,255,255,0.75); letter-spacing: 0.3px;
+    text-decoration: none; transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+    height: 1.5px; background: var(--gold);
+    transform: scaleX(0); transform-origin: left; transition: transform 0.25s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    color: var(--ink) !important; background: var(--gold);
+    padding: 0.45rem 1.2rem; border-radius: 6px;
+    font-weight: 600 !important; font-size: 0.78rem !important;
+    letter-spacing: 0.5px; transition: background 0.2s !important;
+    text-decoration: none;
+  }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--ink) !important; }
+
+  /* ── Reveal animation ────────────────────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Hero ───────────────────────────────────────── */
+  #hero-detail {
+    min-height: 60vh;
+    position: relative;
+    display: flex; align-items: flex-end;
+    overflow: hidden;
+    padding-bottom: 5rem;
+  }
+  .hero-bg-img {
+    position: absolute; inset: 0;
+    background: url('https://ik.imagekit.io/tvlk/blog/2024/09/shutterstock_2478759257.jpg')
+      center 30% / cover no-repeat;
+  }
+  .hero-bg-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(15,14,23,1) 0%,
+      rgba(15,14,23,0.75) 50%,
+      rgba(15,14,23,0.45) 100%
+    );
+  }
+  /* grain */
+  .hero-bg-img::before {
+    content: '';
+    position: absolute; inset: 0; z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    background-size: 180px; opacity: 0.6; pointer-events: none;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1200px; margin: 0 auto; padding: 0 5%;
+    width: 100%;
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.78rem; font-weight: 500;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.3px;
+    margin-bottom: 2rem;
+  }
+  .breadcrumb a { color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+  .breadcrumb a:hover { color: var(--gold); }
+  .breadcrumb-sep { color: rgba(255,255,255,0.2); }
+  .breadcrumb-current { color: rgba(255,255,255,0.7); }
+
+  /* Tag */
+  .tag-label {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 1.8px;
+    text-transform: uppercase; color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 0.3rem 0.85rem; border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-period {
+    font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.75rem;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900; line-height: 1.08;
+    color: #fff; margin-bottom: 1.2rem;
+    letter-spacing: -1px;
+  }
+  .hero-title em { color: var(--gold); font-style: italic; }
+  .hero-desc {
+    font-size: 1.05rem; font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    max-width: 580px; line-height: 1.8;
+  }
+
+  /* ── Meta bar ───────────────────────────────────── */
+  .meta-bar {
+    border-top: 1px solid rgba(201,168,76,0.15);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    padding: 1.25rem 0;
+    display: flex; align-items: center; gap: 2.5rem;
+    flex-wrap: wrap;
+  }
+  .meta-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.5px; text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
+  .meta-item svg { width: 13px; height: 13px; color: var(--gold); flex-shrink: 0; }
+  .meta-item span { color: rgba(255,255,255,0.65); }
+  .meta-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.08); }
+
+  /* ── Main content area ──────────────────────────── */
+  #main-content {
+    max-width: 1200px; margin: 0 auto; padding: 0 5%;
+  }
+
+  /* Two-column layout */
+  .content-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 5rem;
+    padding: 5rem 0 6rem;
+    align-items: start;
+  }
+
+  /* Article body */
+  .article-body { min-width: 0; }
+
+  /* Drop cap intro */
+  .intro-section {
+    border-left: 3px solid var(--gold);
+    padding-left: 1.8rem;
+    margin-bottom: 3rem;
+  }
+  .intro-section p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 400; font-style: italic;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.85;
+  }
+  .intro-section p::first-letter {
+    font-size: 3.8rem; font-weight: 900; font-style: normal;
+    color: var(--gold); float: left;
+    line-height: 0.75; margin: 0.1rem 0.1rem 0 0;
+  }
+
+  /* Paragraphs */
+  .article-body h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem; font-weight: 700;
+    color: #fff;
+    margin: 3rem 0 1.2rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .article-body h2::before {
+    content: '';
+    display: block; width: 3px; height: 1.4em;
+    background: var(--gold);
+    border-radius: 2px; flex-shrink: 0;
+  }
+  .article-body p {
+    font-size: 1rem; font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.95;
+    margin-bottom: 1.4rem;
+  }
+  .article-body p strong {
+    color: rgba(255,255,255,0.9);
+    font-weight: 600;
+  }
+
+  /* Section divider */
+  .section-rule {
+    display: flex; align-items: center; gap: 1rem;
+    margin: 3rem 0;
+  }
+  .section-rule::before,
+  .section-rule::after {
+    content: ''; flex: 1; height: 1px;
+    background: rgba(201,168,76,0.18);
+  }
+  .section-rule-icon {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* Pull-quote */
+  .pull-quote {
+    margin: 2.5rem 0;
+    padding: 2rem 2.5rem;
+    background: rgba(201,168,76,0.06);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    position: relative;
+  }
+  .pull-quote::before {
+    content: '"';
+    position: absolute; top: 0.5rem; left: 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem; color: var(--gold);
+    line-height: 1; opacity: 0.4;
+    pointer-events: none;
+  }
+  .pull-quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-style: italic;
+    color: rgba(255,255,255,0.82) !important;
+    line-height: 1.75; margin-bottom: 0 !important;
+  }
+  .pull-quote cite {
+    display: block; margin-top: 1rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--gold); opacity: 0.8;
+    font-style: normal;
+  }
+
+  /* Key facts list */
+  .key-facts {
+    margin: 2.5rem 0;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .fact-item {
+    padding: 1.2rem 1.4rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 10px;
+    transition: border-color 0.2s;
+  }
+  .fact-item:hover { border-color: rgba(201,168,76,0.3); }
+  .fact-label {
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 1.8px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.4rem;
+  }
+  .fact-value {
+    font-size: 0.95rem; font-weight: 500;
+    color: rgba(255,255,255,0.8);
+  }
+
+  /* ── Sidebar ─────────────────────────────────────── */
+  .sidebar { position: sticky; top: 100px; }
+
+  .sidebar-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 14px;
+    padding: 1.8rem;
+    margin-bottom: 1.5rem;
+  }
+  .sidebar-card-title {
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sidebar-card-title::after {
+    content: ''; flex: 1; height: 1px; background: rgba(201,168,76,0.2);
+  }
+
+  /* Timeline mini */
+  .tl-mini-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    cursor: pointer; transition: all 0.2s;
+  }
+  .tl-mini-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .tl-mini-item:hover .tl-mini-title { color: var(--gold); }
+  .tl-mini-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    border: 1.5px solid rgba(201,168,76,0.4);
+    flex-shrink: 0; margin-top: 5px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .tl-mini-item.active .tl-mini-dot {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+  .tl-mini-year {
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    color: rgba(255,255,255,0.3); margin-bottom: 2px;
+  }
+  .tl-mini-title {
+    font-size: 0.88rem; font-weight: 500;
+    color: rgba(255,255,255,0.7);
+    transition: color 0.2s; line-height: 1.4;
+  }
+  .tl-mini-item.active .tl-mini-title { color: #fff; }
+
+  /* Reading progress */
+  .progress-bar-wrap {
+    height: 3px; background: rgba(255,255,255,0.06);
+    border-radius: 2px; overflow: hidden; margin-bottom: 1rem;
+  }
+  .progress-bar-fill {
+    height: 100%; background: var(--gold);
+    border-radius: 2px; width: 0%;
+    transition: width 0.1s linear;
+  }
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 0.72rem; font-weight: 500;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.5px;
+  }
+
+  /* ── Navigation buttons ─────────────────────────── */
+  .nav-buttons {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    padding: 3rem 0 5rem;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+  .btn-back {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent;
+    color: rgba(255,255,255,0.75);
+    padding: 0.8rem 1.8rem;
+    border-radius: 6px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.875rem; font-weight: 500;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    cursor: pointer; text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  }
+  .btn-back:hover {
+    border-color: rgba(201,168,76,0.5);
+    color: var(--gold);
+    transform: translateX(-3px);
+  }
+  .btn-next {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 0.8rem 1.8rem;
+    border-radius: 6px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.875rem; font-weight: 600;
+    border: none; cursor: pointer; text-decoration: none;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 20px rgba(201,168,76,0.25);
+    margin-left: auto;
+  }
+  .btn-next:hover {
+    background: var(--gold-light);
+    transform: translateX(3px);
+    box-shadow: 0 6px 28px rgba(201,168,76,0.35);
+  }
+
+  /* ── Reading progress top bar ───────────────────── */
+  #reading-progress {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: 3px; z-index: 1000;
+    background: var(--gold);
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 0.1s linear;
+  }
+
+  /* ── Footer ─────────────────────────────────────── */
+  footer {
+    background: rgba(255,255,255,0.02);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 2.5rem 0;
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-inner p {
+    font-size: 0.78rem; color: rgba(255,255,255,0.25);
+  }
+  .footer-inner span { color: var(--gold); }
+
+  /* ── Responsive ─────────────────────────────────── */
+  @media (max-width: 900px) {
+    .content-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .sidebar { position: static; }
+    .key-facts { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .meta-bar { gap: 1.2rem; }
+    .meta-divider { display: none; }
+    .btn-next { margin-left: 0; width: 100%; justify-content: center; }
+    .btn-back { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Reading progress bar -->
+<div id="reading-progress"></div>
+
+<!-- ─── NAVBAR ─────────────────────────────────────────── -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-mark">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg>
+      </div>
+      <span class="logo-text">Keraton<span>ify</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html#masalah">Masalah</a></li>
+      <li><a href="index.html#solusi">Solusi</a></li>
+      <li><a href="index.html#fitur">Fitur</a></li>
+      <li><a href="index.html#timeline">Timeline</a></li>
+      <li><a href="#" class="nav-cta">Mulai Jelajah</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ─── HERO ──────────────────────────────────────────── -->
+<section id="hero-detail">
+  <div class="hero-bg-img"></div>
+  <div class="hero-content">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb reveal">
+      <a href="index.html">Beranda</a>
+      <span class="breadcrumb-sep">›</span>
+      <a href="index.html#timeline">Timeline Sejarah</a>
+      <span class="breadcrumb-sep">›</span>
+      <span class="breadcrumb-current">Asal usul keraton surakarta</span>
+    </div>
+
+    <!-- Tag -->
+    <div class="tag-label reveal">
+      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Perjalanan Sejarah
+    </div>
+
+    <div class="hero-period reveal">Abad ke-15</div>
+    <h1 class="hero-title reveal">
+      Asal usul<br><em>Keraton Surakarta</em>
+    </h1>
+    <p class="hero-desc reveal">
+      Berawal dari runtuhnya Majapahit (akhir abad ke-15), kekuasaan berlanjut ke Demak, Pajang, hingga Mataram Islam (1586) yang menjadi cikal bakal Kasunanan Surakarta.
+    </p>
+  </div>
+</section>
+
+<!-- ─── MAIN ───────────────────────────────────────────── -->
+<div id="main-content">
+
+  <!-- Meta bar -->
+  <div class="meta-bar reveal" style="max-width:1200px;margin:0 auto;padding:0 5%;">
+    <div class="meta-item">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Periode: <span>Abad ke-15 M</span>
+    </div>
+    <div class="meta-divider"></div>
+    <div class="meta-item">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Kerajan : <span>Majapahit → Demak → Pajang → Mataram</span>
+    </div>
+    <div class="meta-divider"></div>
+    <div class="meta-item">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Pusat: <span> Jawa Timur → Jawa Tengah</span>
+    </div>
+    <div class="meta-divider"></div>
+    <div class="meta-item">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      Bacaan: <span>±6 menit</span>
+    </div>
+  </div>
+
+  <!-- Content + Sidebar -->
+  <div class="content-layout">
+
+    <!-- ── Article ─────────────────────────────────── -->
+    <article class="article-body">
+
+      <!-- Intro drop cap -->
+      <div class="intro-section reveal">
+        <p>
+          Keraton Surakarta bukanlah kerajaan yang berdiri secara tiba-tiba. Ia merupakan hasil dari perjalanan panjang sejarah kerajaan-kerajaan besar Jawa yang berkembang selama ratusan tahun. 
+          Dari runtuhnya Majapahit hingga lahirnya Mataram Islam, setiap kerajaan meninggalkan warisan budaya dan sistem pemerintahan yang menjadi fondasi berdirinya Kasunanan Surakarta.
+        </p>
+      </div>
+
+      <!-- Section 1 -->
+      <h2 class="reveal">Runtuhnya Majapahit dan Perubahan Kekuasaan</h2>
+      <p class="reveal">
+       Pada akhir abad ke-15, Kerajaan Majapahit mulai mengalami kemunduran. Konflik internal, perebutan kekuasaan, serta munculnya kekuatan baru di pesisir utara Jawa menyebabkan Majapahit kehilangan pengaruhnya.
+        Runtuhnya Majapahit menjadi titik perubahan besar dalam sejarah Jawa. Sistem pemerintahan Hindu-Buddha perlahan digantikan oleh kerajaan-kerajaan Islam yang mulai berkembang di wilayah pesisir.
+    
+      </p>
+      <p class="reveal">
+        Warisan budaya Majapahit seperti tradisi keraton, seni, dan filosofi Jawa tetap bertahan dan diteruskan oleh kerajaan-kerajaan berikutnya.
+      </p>
+
+      <!-- Pull quote -->
+      <div class="pull-quote reveal">
+        <p>Perubahan dari Majapahit menuju kerajaan Islam menandai awal terbentuknya identitas Jawa yang kita kenal hari ini..</p>
+        
+      </div>
+
+      <div class="section-rule reveal"><div class="section-rule-icon"></div></div>
+
+      <!-- Section 2 -->
+      <h2 class="reveal">Kesultanan Demak (Kerajaan Islam Awal di Jawa)</h2>
+      <p class="reveal">
+        Setelah Majapahit melemah, muncul Kesultanan Demak sebagai kekuatan baru. Demak menjadi kerajaan Islam besar pertama di Pulau Jawa dan memainkan peran penting dalam penyebaran Islam.
+      </p>
+      <p class="reveal">
+      Kesultanan Demak berkembang pesat dan menjadi pusat kekuasaan di wilayah pesisir utara Jawa. 
+      Selain sebagai pusat politik, Demak juga menjadi pusat penyebaran budaya Islam di Jawa.
+      </p>
+      <p class="reveal">
+      Namun, setelah beberapa generasi, konflik internal menyebabkan Demak melemah dan kekuasaannya mulai beralih ke kerajaan baru di pedalaman Jawa.
+      </p>
+
+      <!-- Key facts -->
+      <div class="key-facts reveal">
+        <div class="fact-item">
+          <div class="fact-label">Berdiri</div>
+          <div class="fact-value">± 1582 Masehi</div>
+        </div>
+        <div class="fact-item">
+          <div class="fact-label">Puncak Kejayaan</div>
+          <div class="fact-value">1613 — 1645 M</div>
+        </div>
+        <div class="fact-item">
+          <div class="fact-label">Luas Wilayah</div>
+          <div class="fact-value">Hampir seluruh Jawa</div>
+        </div>
+        <div class="fact-item">
+          <div class="fact-label">Warisan Budaya</div>
+          <div class="fact-value">Kalender Jawa, Wayang, Gamelan</div>
+        </div>
+      </div>
+
+      <div class="section-rule reveal"><div class="section-rule-icon"></div></div>
+
+      <!-- Section 3 -->
+      <h2 class="reveal">Kerajaan Pajang </h2>
+      <p class="reveal">
+        Setelah runtuhnya Demak, kekuasaan beralih ke Kerajaan Pajang yang dipimpin oleh Jaka Tingkir.
+      </p>
+      <p class="reveal">
+       Pada masa Pajang, pusat kekuasaan mulai berpindah dari wilayah pesisir menuju pedalaman Jawa. 
+       Perubahan ini menjadi ciri khas kerajaan-kerajaan Jawa selanjutnya, termasuk Mataram dan Surakarta
+      </p>
+      <p class="reveal">
+        Kerajaan Pajang menjadi jembatan penting dalam perjalanan sejarah menuju berdirinya Mataram Islam.
+      </p>
+
+      
+      <!-- Section 4 -->
+      <h2 class="reveal">Lahirnya Kerajaan Mataram Islam</h2>
+      <p class="reveal">
+        Setelah Pajang melemah, muncul tokoh baru bernama Panembahan Senapati yang mendirikan Kerajaan Mataram Islam sekitar tahun 1582 Masehi.
+      </p>
+      <p class="reveal">
+        Mataram Islam berkembang menjadi kerajaan besar di Pulau Jawa. Kerajaan ini tidak hanya kuat secara politik, tetapi juga menjadi pusat budaya Jawa yang berkembang pesat.
+      </p>
+      <p class="reveal">
+        Tradisi keraton, tata krama, seni, dan filosofi Jawa berkembang di lingkungan Mataram dan kemudian diwariskan kepada kerajaan-kerajaan penerusnya.
+      </p>
+
+      <!-- Pull quote 2 -->
+      <div class="pull-quote reveal">
+        <p>Mataram mengajarkan bahwa kekuasaan sejati bukan hanya tentang wilayah, melainkan tentang kemampuan membangun jiwa dan peradaban yang berdiri kokoh melampaui generasi.</p>
+        <cite>— Catatan Babad Tanah Jawi</cite>
+      </div>
+
+
+    </article>
+
+    <!-- ── Sidebar ──────────────────────────────────── -->
+    <aside class="sidebar">
+
+      <!-- Reading progress -->
+      <div class="sidebar-card reveal">
+        <div class="sidebar-card-title">Progres Membaca</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-label">
+          <span>Dimulai</span>
+          <span id="progressPct">0%</span>
+        </div>
+      </div>
+
+      <!-- Timeline mini -->
+      <div class="sidebar-card reveal">
+        <div class="sidebar-card-title">Alur Timeline</div>
+        <div class="tl-mini-item active">
+          <div class="tl-mini-dot"></div>
+          <div>
+            <div class="tl-mini-year">Akhir Abad ke-15</div>
+            <div class="tl-mini-title">Runtuhnya Majapahit</div>
+          </div>
+        </div>
+        <div class="tl-mini-item">
+          <div class="tl-mini-dot"></div>
+          <div>
+            <div class="tl-mini-year">Abad ke-15</div>
+            <div class="tl-mini-title">Kesultanan demak</div>
+          </div>
+        </div>
+        <div class="tl-mini-item">
+          <div class="tl-mini-dot"></div>
+          <div>
+            <div class="tl-mini-year">Abad ke-16</div>
+            <div class="tl-mini-title">Kerajaan Pajang</div>
+          </div>
+        </div>
+         <div class="tl-mini-item">
+          <div class="tl-mini-dot"></div>
+          <div>
+            <div class="tl-mini-year">± 1582</div>
+            <div class="tl-mini-title">Kerajaan Mataram Islam</div>
+          </div>
+        </div>
+        <div class="tl-mini-item">
+          <div class="tl-mini-dot"></div>
+          <div>
+            <div class="tl-mini-year">1745 </div>
+            <div class="tl-mini-title">Keraton Surakarta Berdiri</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tokoh kunci -->
+      <div class="sidebar-card reveal">
+        <div class="sidebar-card-title">Tokoh Kunci</div>
+        <div style="display:flex;flex-direction:column;gap:0;">
+          <div style="padding:0.85rem 0;border-bottom:1px solid rgba(255,255,255,0.05);">
+            <div style="font-size:0.72rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:2px;">Pendiri mataram</div>
+            <div style="font-size:0.9rem;font-weight:500;color:rgba(255,255,255,0.8);">Panembahan Senopati</div>
+            <div style="font-size:0.78rem;color:rgba(255,255,255,0.35);">± 1582 — 1601</div>
+          </div>
+          <div style="padding:0.85rem 0;border-bottom:1px solid rgba(255,255,255,0.05);">
+            <div style="font-size:0.72rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:2px;">Puncak Kejayaan</div>
+            <div style="font-size:0.9rem;font-weight:500;color:rgba(255,255,255,0.8);">Sultan Agung Hanyakrakusuma</div>
+            <div style="font-size:0.78rem;color:rgba(255,255,255,0.35);">1613 — 1645</div>
+          </div>
+          <div style="padding:0.85rem 0;">
+            <div style="font-size:0.72rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:2px;">Kerajaan pajang</div>
+            <div style="font-size:0.9rem;font-weight:500;color:rgba(255,255,255,0.8);">Jaka tingkir</div>
+            <div style="font-size:0.78rem;color:rgba(255,255,255,0.35);">Kerajaan pajang</div>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- ── Navigation buttons ─────────────────────────── -->
+  <div class="nav-buttons reveal">
+    <a href="index.html#timeline" class="btn-back">
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      Kembali ke Timeline
+    </a>
+    <a href="perpindahan kraton ke surakarta.html" class="btn-next">
+      Materi Selanjutnya: Perpindahan keraton ke surakarta
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+
+</div>
+
+<!-- ─── FOOTER ─────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <a href="index.html" class="nav-logo" style="text-decoration:none;">
+      <div class="logo-mark">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg>
+      </div>
+      <span class="logo-text">Keraton<span>ify</span></span>
+    </a>
+    <p>© 2025 <span>Keratonify</span>. </p>
+  </div>
+</footer>
+
+<script>
+// ─── Navbar scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+// ─── Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 60);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+revealEls.forEach(el => io.observe(el));
+
+// ─── Reading progress
+const progressBar  = document.getElementById('reading-progress');
+const progressFill = document.getElementById('progressFill');
+const progressPct  = document.getElementById('progressPct');
+
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = Math.min(100, Math.round((scrollTop / docHeight) * 100));
+
+  progressBar.style.transform  = `scaleX(${pct / 100})`;
+  progressFill.style.width     = pct + '%';
+  progressPct.textContent      = pct + '%';
+}, { passive: true });
+
+
+document.querySelectorAll('.tl-mini-item').forEach((item, idx) => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.tl-mini-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

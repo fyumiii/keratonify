@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silsilah Raja — Dinasti Pakubuwono | Keratonify</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ─── DESIGN TOKENS (same as parent) ─────────────────── */
+:root {
+  --ink:        #0F0E17;
+  --ink-80:     rgba(15,14,23,0.8);
+  --cream:      #FBF7F0;
+  --cream-2:    #F4EDE1;
+  --gold:       #C9A84C;
+  --gold-light: #E2C47A;
+  --gold-pale:  rgba(201,168,76,0.12);
+  --sienna:     #8B3A2A;
+  --sienna-light:#B24C38;
+  --sage:       #3B5249;
+  --white:      #FFFFFF;
+  --mid:        #5A5468;
+  --border:     rgba(201,168,76,0.18);
+  --border-light: rgba(15,14,23,0.08);
+  --fs-display: clamp(2.8rem, 5.5vw, 5rem);
+  --fs-h2:      clamp(1.8rem, 3.2vw, 2.8rem);
+  --fs-h3:      1.25rem;
+  --fs-body:    1rem;
+  --fs-sm:      0.875rem;
+  --fs-xs:      0.78rem;
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 20px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+
+/* ─── UTILITY ─────────────────────────────────────────── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+
+.tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: var(--fs-xs); font-weight: 600; letter-spacing: 1.8px;
+  text-transform: uppercase; color: var(--sienna);
+  background: rgba(139,58,42,0.07);
+  border: 1px solid rgba(139,58,42,0.15);
+  padding: 0.3rem 0.85rem; border-radius: 100px;
+}
+.tag-gold {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: var(--fs-xs); font-weight: 600; letter-spacing: 1.8px;
+  text-transform: uppercase; color: var(--gold-light);
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.2);
+  padding: 0.3rem 0.85rem; border-radius: 100px;
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--gold); color: var(--ink);
+  padding: 0.8rem 1.8rem; border-radius: var(--r-sm);
+  font-family: 'Outfit', sans-serif;
+  font-size: var(--fs-sm); font-weight: 600;
+  letter-spacing: 0.3px; border: none; cursor: pointer;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 20px rgba(201,168,76,0.25);
+}
+.btn-primary:hover {
+  background: var(--gold-light); transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(201,168,76,0.35);
+}
+
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: var(--gold);
+  padding: 0.75rem 1.6rem; border-radius: var(--r-sm);
+  font-size: var(--fs-sm); font-weight: 600;
+  border: 1.5px solid var(--gold); cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.btn-outline:hover {
+  background: var(--gold); color: var(--ink); transform: translateY(-1px);
+}
+
+/* ─── NAVBAR ───────────────────────────────────────────── */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  transition: all 0.35s ease;
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 5%;
+  background: rgba(15,14,23,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(201,168,76,0.12);
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; }
+.logo-mark {
+  width: 34px; height: 34px; background: var(--gold);
+  border-radius: var(--r-sm); display: grid; place-items: center; flex-shrink: 0;
+}
+.logo-mark svg { width: 17px; height: 17px; color: var(--ink); }
+.logo-text {
+  font-family: 'Playfair Display', serif; font-size: 1.2rem;
+  font-weight: 700; color: var(--white); letter-spacing: 0.5px;
+}
+.logo-text span { color: var(--gold); }
+
+.nav-breadcrumb {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: var(--fs-xs); color: rgba(255,255,255,0.4);
+  letter-spacing: 0.5px;
+}
+.nav-breadcrumb .sep { color: rgba(201,168,76,0.4); }
+.nav-breadcrumb .current { color: var(--gold); font-weight: 500; }
+
+.nav-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: var(--fs-xs); font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 0.4rem 1rem; border-radius: 100px;
+  cursor: pointer; transition: color 0.2s, border-color 0.2s;
+}
+.nav-back:hover { color: var(--gold); border-color: rgba(201,168,76,0.3); }
+.nav-back svg { width: 13px; height: 13px; }
+
+/* ─── HERO ─────────────────────────────────────────────── */
+#hero {
+  min-height: 70vh;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  padding-top: 70px;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background: var(--ink);
+}
+
+/* Decorative ornate pattern background */
+.hero-bg::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 10% 80%, rgba(139,58,42,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 50% at 90% 30%, rgba(59,82,73,0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Ruled lines background like the #solusi section */
+.hero-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(
+    180deg,
+    rgba(255,255,255,0.018) 0px,
+    rgba(255,255,255,0.018) 1px,
+    transparent 1px,
+    transparent 60px
+  );
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 900px; margin: 0 auto; padding: 5rem 5%;
+  width: 100%; text-align: center;
+  display: flex; flex-direction: column; align-items: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: var(--fs-xs); font-weight: 600;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.5rem;
+}
+.hero-eyebrow-line {
+  display: block; width: 28px; height: 1.5px; background: var(--gold);
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: var(--fs-display);
+  font-weight: 900; line-height: 1.05;
+  color: var(--white); margin-bottom: 1.5rem;
+  letter-spacing: -1px;
+}
+.hero-title em { color: var(--gold); font-style: italic; }
+
+.hero-sub {
+  font-size: 1rem; font-weight: 300;
+  color: rgba(255,255,255,0.55);
+  max-width: 520px; line-height: 1.85; margin-bottom: 2rem;
+}
+
+/* Gold decorative divider */
+.hero-divider {
+  display: flex; align-items: center; gap: 1rem;
+  width: 100%; max-width: 360px; margin-bottom: 2.5rem;
+}
+.hero-divider-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.hero-divider-diamond {
+  width: 8px; height: 8px;
+  background: var(--gold); transform: rotate(45deg); flex-shrink: 0;
+}
+
+.hero-stats {
+  display: flex; gap: 3rem; justify-content: center;
+  flex-wrap: wrap;
+}
+.hero-stat { text-align: center; }
+.hero-stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem; font-weight: 900; line-height: 1;
+  color: var(--gold); letter-spacing: -1px;
+}
+.hero-stat-label {
+  font-size: var(--fs-xs); font-weight: 400;
+  color: rgba(255,255,255,0.35); letter-spacing: 0.5px;
+  margin-top: 0.3rem;
+}
+
+/* ─── SECTION HEADER ───────────────────────────────────── */
+.section-header {
+  text-align: center; margin-bottom: 4rem;
+}
+.section-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: var(--fs-h2); font-weight: 700;
+  color: var(--ink); line-height: 1.2; margin-top: 0.75rem;
+}
+.section-header h2 em { color: var(--gold); font-style: italic; }
+.section-header p {
+  font-size: var(--fs-sm); font-weight: 300;
+  color: var(--mid); max-width: 500px; margin: 0.75rem auto 0;
+  line-height: 1.8;
+}
+
+/* ─── TIMELINE SECTION ─────────────────────────────────── */
+#silsilah {
+  background: var(--cream-2);
+  padding: 7rem 0;
+  position: relative; overflow: hidden;
+}
+
+#silsilah::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* Zigzag timeline container */
+.timeline-outer {
+  position: relative;
+}
+
+/* Central vertical spine */
+.timeline-spine {
+  position: absolute;
+  left: 50%; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(201,168,76,0.4) 5%,
+    rgba(201,168,76,0.2) 90%,
+    transparent 100%
+  );
+  transform: translateX(-50%);
+  z-index: 0;
+}
+
+.timeline-row {
+  display: grid;
+  grid-template-columns: 1fr 56px 1fr;
+  gap: 0;
+  margin-bottom: 2.5rem;
+  position: relative; z-index: 1;
+  align-items: start;
+}
+
+/* Alternate: card on right, empty left */
+.timeline-row.right .tl-card-wrap { order: 3; }
+.timeline-row.right .tl-center    { order: 2; }
+.timeline-row.right .tl-empty     { order: 1; }
+
+/* Alternate: card on left, empty right */
+.timeline-row.left .tl-card-wrap  { order: 1; }
+.timeline-row.left .tl-center     { order: 2; }
+.timeline-row.left .tl-empty      { order: 3; }
+
+.tl-center {
+  display: flex; flex-direction: column; align-items: center;
+  padding-top: 1.6rem; gap: 0;
+}
+
+.tl-node {
+  width: 22px; height: 22px; flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--cream-2);
+  border: 2.5px solid var(--gold);
+  position: relative;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+  z-index: 2;
+}
+.tl-node::after {
+  content: '';
+  position: absolute; inset: 4px;
+  background: var(--gold);
+  border-radius: 50%;
+  transform: scale(0);
+  transition: transform 0.3s;
+}
+.timeline-row:hover .tl-node {
+  transform: scale(1.3);
+  box-shadow: 0 0 0 6px rgba(201,168,76,0.12);
+}
+.timeline-row:hover .tl-node::after { transform: scale(1); }
+
+/* Highlighted node */
+.timeline-row.highlight .tl-node {
+  width: 26px; height: 26px;
+  border-color: var(--gold);
+  border-width: 3px;
+  background: var(--gold-pale);
+}
+
+/* Connector to card */
+.tl-connector {
+  width: 1px; height: 32px;
+  background: rgba(201,168,76,0.25);
+}
+
+.tl-year-badge {
+  font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 1px; color: var(--gold);
+  background: var(--cream-2);
+  border: 1px solid rgba(201,168,76,0.25);
+  padding: 0.15rem 0.5rem; border-radius: 100px;
+  white-space: nowrap; margin-top: 0.3rem;
+}
+
+.tl-empty { min-height: 10px; }
+
+/* ─── RAJA CARD ────────────────────────────────────────── */
+.tl-card-wrap {
+  padding: 0 1.5rem;
+}
+
+.raja-card {
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--r-md);
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  position: relative; overflow: hidden;
+}
+
+.raja-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.raja-card:hover::before { transform: scaleX(1); }
+
+.raja-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(201,168,76,0.15), 0 4px 20px rgba(15,14,23,0.08);
+  border-color: rgba(201,168,76,0.35);
+}
+
+/* Highlighted cards */
+.raja-card.highlight {
+  border-color: rgba(201,168,76,0.4);
+  background: linear-gradient(135deg, #FFFDF8 0%, var(--cream-2) 100%);
+}
+.raja-card.highlight::before {
+  transform: scaleX(1);
+}
+
+.raja-card.highlight:hover {
+  box-shadow: 0 20px 50px rgba(201,168,76,0.25), 0 4px 20px rgba(15,14,23,0.1);
+}
+
+/* Card number watermark */
+.raja-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem; font-weight: 900; line-height: 1;
+  color: rgba(201,168,76,0.06);
+  position: absolute; top: 0.3rem; right: 0.8rem;
+  pointer-events: none;
+  transition: color 0.3s;
+}
+.raja-card:hover .raja-num { color: rgba(201,168,76,0.1); }
+.raja-card.highlight .raja-num { color: rgba(201,168,76,0.09); }
+
+.card-header {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.raja-avatar {
+  width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--gold-pale), rgba(201,168,76,0.2));
+  border: 2px solid rgba(201,168,76,0.25);
+  display: grid; place-items: center; overflow: hidden;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-weight: 700;
+  color: var(--gold); user-select: none;
+  position: relative;
+}
+.raja-avatar img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: top center;
+  border-radius: 50%;
+}
+.raja-avatar.highlight-avatar {
+  width: 60px; height: 60px;
+  border-color: var(--gold); border-width: 2.5px;
+  font-size: 1.25rem;
+  background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.3));
+}
+
+/* Modal avatar */
+.modal-avatar-wrap {
+  display: flex; align-items: center; gap: 1.2rem;
+  position: relative; z-index: 1; margin-bottom: 1rem;
+}
+.modal-avatar {
+  width: 70px; height: 70px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.3));
+  border: 2.5px solid rgba(201,168,76,0.4);
+  display: grid; place-items: center; overflow: hidden;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 700;
+  color: var(--gold); user-select: none;
+  position: relative;
+}
+.modal-avatar img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: top center;
+  border-radius: 50%;
+}
+.modal-avatar-info { flex: 1; }
+.modal-avatar-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 900;
+  color: var(--white); line-height: 1.15;
+}
+.modal-avatar-period {
+  font-size: var(--fs-xs); color: rgba(255,255,255,0.4);
+  letter-spacing: 1px; margin-top: 0.2rem;
+}
+
+.card-meta { flex: 1; min-width: 0; }
+
+.raja-period {
+  font-size: var(--fs-xs); font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.25rem;
+}
+.raja-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; font-weight: 700;
+  color: var(--ink); line-height: 1.2;
+}
+.raja-card.highlight .raja-name { font-size: 1.15rem; }
+
+/* Badges row */
+.card-badges {
+  display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.9rem;
+}
+.badge {
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.5px;
+  text-transform: uppercase; padding: 0.18rem 0.55rem;
+  border-radius: 100px;
+}
+.badge-founder {
+  background: rgba(139,58,42,0.1); color: var(--sienna);
+  border: 1px solid rgba(139,58,42,0.2);
+}
+.badge-hero {
+  background: rgba(59,82,73,0.1); color: var(--sage);
+  border: 1px solid rgba(59,82,73,0.2);
+}
+.badge-glory {
+  background: rgba(201,168,76,0.12); color: #a07828;
+  border: 1px solid rgba(201,168,76,0.25);
+}
+.badge-modern {
+  background: rgba(15,14,23,0.06); color: var(--mid);
+  border: 1px solid rgba(15,14,23,0.1);
+}
+.badge-current {
+  background: rgba(59,82,73,0.12); color: var(--sage);
+  border: 1px solid rgba(59,82,73,0.25);
+}
+
+/* Mini detail preview */
+.card-preview {
+  font-size: var(--fs-xs); font-weight: 300;
+  color: var(--mid); line-height: 1.65;
+  margin-bottom: 0.9rem;
+  border-left: 2px solid rgba(201,168,76,0.25);
+  padding-left: 0.75rem;
+}
+
+.card-footer {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.card-lineage {
+  font-size: 0.68rem; font-weight: 400;
+  color: rgba(90,84,104,0.6); letter-spacing: 0.3px;
+}
+.card-lineage span { color: var(--sienna); }
+
+.card-expand-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.5px;
+  text-transform: uppercase; color: var(--gold);
+  background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.2);
+  padding: 0.25rem 0.6rem; border-radius: 100px;
+  cursor: pointer; transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+.card-expand-btn:hover {
+  background: var(--gold); color: var(--ink);
+}
+.card-expand-btn svg { width: 10px; height: 10px; }
+
+/* ─── MODAL ────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(10,8,20,0.75);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 2rem;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.modal-overlay.open {
+  opacity: 1; pointer-events: all;
+}
+
+.modal-box {
+  background: var(--white);
+  border-radius: var(--r-lg);
+  max-width: 620px; width: 100%;
+  max-height: 85vh; overflow-y: auto;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,168,76,0.15);
+  transform: translateY(20px) scale(0.97);
+  transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s;
+  opacity: 0;
+  position: relative;
+}
+.modal-overlay.open .modal-box {
+  transform: translateY(0) scale(1); opacity: 1;
+}
+
+.modal-header {
+  background: var(--ink);
+  padding: 2rem 2rem 1.5rem;
+  position: relative; overflow: hidden;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+.modal-header::before {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.modal-header::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(
+    180deg, rgba(255,255,255,0.02) 0px,
+    rgba(255,255,255,0.02) 1px, transparent 1px, transparent 50px
+  );
+  pointer-events: none;
+}
+
+.modal-eyebrow {
+  font-size: var(--fs-xs); font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.5rem;
+  position: relative; z-index: 1;
+}
+.modal-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.7rem; font-weight: 900;
+  color: var(--white); line-height: 1.15;
+  position: relative; z-index: 1; margin-bottom: 0.25rem;
+}
+.modal-period {
+  font-size: var(--fs-xs); color: rgba(255,255,255,0.4);
+  letter-spacing: 1px; position: relative; z-index: 1;
+}
+
+.modal-close {
+  position: absolute; top: 1.2rem; right: 1.2rem; z-index: 10;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  display: grid; place-items: center;
+  cursor: pointer; transition: background 0.2s;
+}
+.modal-close:hover { background: rgba(201,168,76,0.2); }
+.modal-close svg { width: 14px; height: 14px; color: rgba(255,255,255,0.6); }
+
+.modal-body { padding: 2rem; }
+
+.modal-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1rem; margin-bottom: 1.5rem;
+}
+.modal-field { }
+.modal-field-label {
+  font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: rgba(90,84,104,0.6); margin-bottom: 0.3rem;
+}
+.modal-field-value {
+  font-size: var(--fs-sm); font-weight: 500;
+  color: var(--ink); line-height: 1.4;
+}
+
+.modal-divider {
+  height: 1px; background: var(--border-light);
+  margin: 1.25rem 0;
+}
+
+.modal-keterangan {
+  background: var(--cream);
+  border-left: 3px solid var(--gold);
+  padding: 1rem 1.2rem;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+}
+.modal-keterangan p {
+  font-size: var(--fs-sm); font-weight: 300;
+  color: var(--mid); line-height: 1.75; font-style: italic;
+}
+
+.modal-badges { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+
+
+/* ─── NAVIGASI ─────────────────────────────────────────── */
+#navigasi {
+  background: var(--cream);
+  padding: 5rem 0;
+  border-top: 1px solid var(--border-light);
+}
+
+.navigasi-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 2rem; flex-wrap: wrap;
+}
+.navigasi-text h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem; font-weight: 700;
+  color: var(--ink); margin-bottom: 0.4rem;
+}
+.navigasi-text p {
+  font-size: var(--fs-sm); font-weight: 300;
+  color: var(--mid);
+}
+.navigasi-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+/* ─── FOOTER ─────────────────────────────────────────── */
+footer {
+  background: #090810; padding: 4rem 0 2rem;
+  border-top: 1px solid rgba(201,168,76,0.1);
+}
+.footer-top {
+  display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr;
+  gap: 4rem; padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  margin-bottom: 2rem;
+}
+.footer-brand p {
+  font-size: var(--fs-sm); font-weight: 300;
+  color: rgba(255,255,255,0.35); line-height: 1.8;
+  margin-top: 1rem; max-width: 280px;
+}
+.footer-col h5 {
+  font-size: var(--fs-xs); font-weight: 600;
+  letter-spacing: 1.8px; text-transform: uppercase;
+  color: rgba(255,255,255,0.5); margin-bottom: 1rem;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.footer-col a {
+  font-size: var(--fs-sm); font-weight: 300;
+  color: rgba(255,255,255,0.35); transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--gold); }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 0.75rem;
+}
+.footer-bottom p { font-size: var(--fs-xs); color: rgba(255,255,255,0.2); }
+.footer-bottom span { color: var(--gold); }
+
+/* ─── REVEAL ANIMATION ───────────────────────────────── */
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ─── RESPONSIVE ─────────────────────────────────────── */
+@media (max-width: 900px) {
+  .timeline-row {
+    grid-template-columns: 28px 1fr;
+    grid-template-rows: auto auto;
+  }
+  .timeline-row.right .tl-card-wrap,
+  .timeline-row.left .tl-card-wrap { order: 2; grid-column: 2; }
+  .timeline-row.right .tl-center,
+  .timeline-row.left .tl-center { order: 1; grid-column: 1; }
+  .timeline-row.right .tl-empty,
+  .timeline-row.left .tl-empty { display: none; }
+
+  .tl-center { padding-top: 1.2rem; }
+  .tl-card-wrap { padding: 0 0 0 0.5rem; }
+  .timeline-spine { left: 14px; }
+
+  .narasi-layout { grid-template-columns: 1fr; gap: 3rem; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .hero-stats { gap: 2rem; }
+}
+
+@media (max-width: 600px) {
+  .modal-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+  .navigasi-inner { flex-direction: column; text-align: center; }
+  .navigasi-actions { justify-content: center; }
+  .hero-stats { gap: 1.5rem; }
+}
+
+/* transisi raja coii */
+@keyframes fadeInUp {
+  from { opacity:0; transform: translateY(16px); }
+  to { opacity:1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ──────────────────────────────────────────────── -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="logo-mark">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" 
+        stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg>
+      </div>
+      <span class="logo-text">Keraton<span>ify</span></span>
+    </a>
+    <div class="nav-breadcrumb">
+      <span>Tokoh Raja</span>
+      <span class="sep">/</span>
+      <span class="current">Silsilah Raja</span>
+    </div>
+    <a href="index.html" class="nav-back">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" 
+      stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      Kembali
+    </a>
+  </div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-line"></span>
+      Silsilah Raja
+      <span class="hero-eyebrow-line"></span>
+    </div>
+    <h1 class="hero-title">Dinasti <em>Pakubuwono</em></h1>
+    <p class="hero-sub">Menelusuri jejak para raja Kesunanan Surakarta — dari Pakubuwana II yang mendirikan keraton pada 1745, hingga Pakubuwana XIV yang bertakhta hari ini. </p>
+
+    <div class="hero-divider">
+      <div class="hero-divider-line"></div>
+      <div class="hero-divider-diamond"></div>
+      <div class="hero-divider-line"></div>
+    </div>
+
+    
+  </div>
+</section>
+
+<!-- ── SILSILAH TIMELINE ─────────────────────────────────────── -->
+<section id="silsilah">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="tag">
+        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" 
+        stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Silsilah Lengkap
+      </div>
+      <h2>Garis Takhta <em>Keraton Surakarta</em></h2>
+      <p>Klik pada setiap raja untuk mengetahui riwayat hidup, asal usul, dan perannya dalam sejarah dinasti.</p>
+    </div>
+
+    <div class="timeline-outer">
+      <div class="timeline-spine"></div>
+
+      <!-- Raja cards will be injected here by JS -->
+      <div id="timeline-content"></div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ── NAVIGASI ──────────────────────────────────────────────── -->
+<section id="navigasi">
+  <div class="container">
+    <div class="navigasi-inner reveal">
+      <div class="navigasi-text">
+        <h3>Terus Eksplorasi Sejarah</h3>
+        <p>Pelajari lebih lanjut tentang Keraton Surakarta dari berbagai sudut pandang.</p>
+      </div>
+      <div class="navigasi-actions">
+        <a href="index.html" class="btn-outline">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" 
+          stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Kembali ke Beranda
+        </a>
+        <a href="#" class="btn-primary">
+          Lihat Materi Lain
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" 
+          stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">
+          <div class="logo-mark">
+            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" 
+            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path 
+            d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg>
+          </div>
+          <span class="logo-text">Keraton<span>ify</span></span>
+        </a>
+        <p>Platform edukasi digital yang menghidupkan sejarah Keraton Surakarta untuk generasi muda melalui teknologi modern.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Platform</h5>
+        <ul>
+          <li><a href="#">Timeline Sejarah</a></li>
+          <li><a href="#">Tokoh Raja</a></li>
+          <li><a href="#">Materi Sejarah</a></li>
+          <li><a href="#">Peta Keraton</a></li>
+          <li><a href="#">Kuis Edukasi</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Navigasi</h5>
+        <ul>
+          <li><a href="#">Beranda</a></li>
+          <li><a href="#">Silsilah Raja</a></li>
+          <li><a href="#">Materi</a></li>
+          <li><a href="#">Timeline</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Tentang</h5>
+        <ul>
+          <li><a href="#">Tentang Kami</a></li>
+          <li><a href="#">Tim Pengembang</a></li>
+          <li><a href="#">Kontak</a></li>
+          <li><a href="#">Kebijakan Privasi</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>Keratonify</span>. Dibuat dengan dedikasi untuk Kota Solo.</p>
+      <p>Lestarikan Budaya · Banggakan Sejarah</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ── MODAL ──────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" id="modalBox">
+    <div class="modal-header">
+      <button class="modal-close" id="modalClose">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="modal-eyebrow" id="mEyebrow"></div>
+      <h2 class="modal-title" id="mTitle"></h2>
+      <div class="modal-period" id="mPeriod"></div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-grid" id="mGrid"></div>
+      <div class="modal-divider"></div>
+      <div id="mKeterangan"></div>
+      <div class="modal-badges" id="mBadges"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ─────────────────────────────────────────────
+   DATA RAJA (Array JSON)
+──────────────────────────────────────────────── */
+/* ─────────────────────────────────────────────
+   PANDUAN FOTO:
+   Letakkan file foto di folder "images/" (atau sesuaikan path-nya),
+   lalu isi field `foto` pada data raja di bawah.
+
+   Contoh struktur folder:
+   ├── silsilah-raja.html
+   └── images/
+       ├── pb2.jpg      ← Pakubuwana II
+       ├── pb3.jpg      ← Pakubuwana III
+       ├── pb4.jpg      ← Pakubuwana IV
+       ├── pb5.jpg      ← Pakubuwana V
+       ├── pb6.jpg      ← Pakubuwana VI
+       ├── pb7.jpg      ← Pakubuwana VII
+       ├── pb8.jpg      ← Pakubuwana VIII
+       ├── pb9.jpg      ← Pakubuwana IX
+       ├── pb10.jpg     ← Pakubuwana X
+       ├── pb11.jpg     ← Pakubuwana XI
+       ├── pb12.jpg     ← Pakubuwana XII
+       ├── pb13.jpg     ← Pakubuwana XIII
+       └── pb14.jpg     ← Pakubuwana XIV
+
+   Jika field `foto` dikosongkan (""), avatar akan otomatis
+   menampilkan inisial romawi sebagai fallback.
+──────────────────────────────────────────────── */
+const rajaData = [
+  {
+    id: 1,
+    nama: "Pakubuwana II",
+    namaKecil: "Raden Mas Prabasuyasa",
+    periode: "1745 – 1749",
+    lahirWafat: "18 Des 1711 – 20 Des 1749",
+    ayah: "Amangkurat IV",
+    ibu: "GKR Kencana (Ratu Amangkurat)",
+    gelarLain: "Sunan Kumbul",
+    keterangan: "Pendiri Kesunanan Surakarta setelah perpindahan pusat kerajaan dari Kartasura ke Surakarta pada tahun 1745. Peletakan batu pertama keraton menandai lahirnya dinasti yang akan bertahan lebih dari dua ratus tahun.",
+    highlight: true,
+    badges: ["founder"],
+    initial: "II",
+    foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Pakubuwana_II.png/250px-Pakubuwana_II.png"   // Contoh: "images/pb2.jpg" atau "foto/pakubuwana-2.png"
+  },
+  {
+    id: 2,
+    nama: "Pakubuwana III",
+    namaKecil: "Raden Mas Suryadi",
+    periode: "1749 – 1788",
+    lahirWafat: "17 Feb 1732 – 26 Sep 1788",
+    ayah: "Pakubuwana II",
+    ibu: "GKR Hemas",
+    gelarLain: "—",
+    keterangan: "Memerintah selama hampir empat puluh tahun, periode paling panjang dalam dua ratus tahun pertama dinasti. Di bawah kepemimpinannya, Keraton Surakarta mulai memantapkan struktur pemerintahan dan tradisi budaya.",
+    highlight: false,
+    badges: [],
+    initial: "III",
+    foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Sunan_Pakubuwana_III.png/250px-Sunan_Pakubuwana_III.png"   // Contoh: "images/pb3.jpg"
+  },
+  {
+    id: 3,
+    nama: "Pakubuwana IV",
+    namaKecil: "Raden Mas Subadya",
+    periode: "1788 – 1820",
+    lahirWafat: "2 Sep 1768 – 2 Okt 1820",
+    ayah: "Pakubuwana III",
+    ibu: "GKR Kencana",
+    gelarLain: "Sunan Bagus, Sinuhun Wali",
+    keterangan: "Dikenal sebagai raja yang alim dan taat beragama. Beliau menulis Serat Wulang Reh, karya sastra berisi tuntunan hidup dan budi pekerti yang menjadi salah satu karya paling berpengaruh dalam kesusastraan Jawa.",
+    highlight: false,
+    badges: [],
+    initial: "IV",
+    foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Sri_Susuhunan_Pakubuwana_IV.webp/250px-Sri_Susuhunan_Pakubuwana_IV.webp.png"
+  },
+  {
+    id: 4,
+    nama: "Pakubuwana V",
+    namaKecil: "Raden Mas Sugandi",
+    periode: "1820 – 1823",
+    lahirWafat: "3 Des 1784 – 5 Sep 1823",
+    ayah: "Pakubuwana IV",
+    ibu: "KRAy Handaya",
+    gelarLain: "Sunan Sugih, Sinuhun Ngabehi",
+    keterangan: "Memerintah hanya tiga tahun sebelum wafat. Masa singkatnya menjadi jembatan antara era Pakubuwana IV dan generasi berikutnya yang akan menghadapi tekanan Perang Diponegoro.",
+    highlight: false,
+    badges: [],
+    initial: "V",
+    foto: "https://upload.wikimedia.org/wikipedia/commons/8/83/Pakubuwana_V.jpg"
+  },
+  {
+    id: 5,
+    nama: "Pakubuwana VI",
+    namaKecil: "Raden Mas Sapardan",
+    periode: "1823 – 1830",
+    lahirWafat: "26 Apr 1807 – 2 Jun 1849",
+    ayah: "Pakubuwana V",
+    ibu: "KRAy Sasrakusuma",
+    gelarLain: "Sinuhun Bangun Tapa",
+    keterangan: "Pahlawan Nasional Indonesia. Diam-diam mendukung Perang Diponegoro dan perlawanan terhadap Belanda. Akibatnya, beliau diasingkan oleh Pemerintah Hindia Belanda ke Ambon, tempat beliau wafat jauh dari tanah kelahirannya.",
+    highlight: false,
+    badges: ["hero"],
+    initial: "VI",
+    foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Sri_Susuhunan_Pakubuwono_VI.jpg/250px-Sri_Susuhunan_Pakubuwono_VI.jpg"
+  },
+  {
+    id: 6,
+    nama: "Pakubuwana VII",
+    namaKecil: "Raden Mas Malikis Solikin",
+    periode: "1830 – 1858",
+    lahirWafat: "8 Jul 1796 – 10 Mei 1858",
+    ayah: "Pakubuwana IV",
+    ibu: "GKR Kencanawungu",
+    gelarLain: "—",
+    keterangan: "Memerintah dalam suasana penuh tekanan pasca Perang Diponegoro. Keraton berada di bawah pengawasan ketat kolonial Belanda, namun tradisi budaya Jawa tetap dijaga dengan seksama.",
+    highlight: false,
+    badges: [],
+    initial: "VII",
+    foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Painted_portrait_of_Susuhunan_Pakubuwono_VII_-_SFA002015048.jpg/250px-Painted_portrait_of_Susuhunan_Pakubuwono_VII_-_SFA002015048.jpg"
+  },
+  {
+    id: 7,
+    nama: "Pakubuwana VIII",
+    namaKecil: "Raden Mas Kuseini",
+    periode: "1858 – 1861",
+    lahirWafat: "20 Apr 1789 – 28 Des 1861",
+    ayah: "Pakubuwana IV",
+    ibu: "KRAy Rantansari",
+    gelarLain: "—",
+    keterangan: "Salah satu masa pemerintahan terpendek dalam sejarah dinasti, hanya sekitar tiga tahun. Wafat di usia 72 tahun setelah memberikan stabilitas di tengah transisi kekuasaan.",
+    highlight: false,
+    badges: [],
+    initial: "VIII",
+    foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Painted_portrait_of_Susuhunan_Pakubuwono_VIII_-_SFA002015053.jpg/250px-Painted_portrait_of_Susuhunan_Pakubuwono_VIII_-_SFA002015053.jpg"
+  },
+  {
+    id: 8,
+    nama: "Pakubuwana IX",
+    namaKecil: "Raden Mas Duksina",
+    periode: "1861 – 1893",
+    lahirWafat: "22 Des 1830 – 16 Mar 1893",
+    ayah: "Pakubuwana VI",
+    ibu: "GKR Ageng",
+    gelarLain: "Sinuhun Bangun Kedhaton",
+    keterangan: "Memerintah lebih dari tiga dekade dan dikenal sebagai raja yang berhasil memperkuat kedudukan keraton di tengah tekanan kolonial. Ayah dari Pakubuwana X yang kelak menjadi raja paling berpengaruh dalam dinasti.",
+    highlight: false,
+    badges: [],
+    initial: "IX",
+    foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/KITLV_A94_-_Pakoe_Boewono_IX%2C_soesoehoenan_van_Soerakarta_in_hofkledij%2C_KITLV_82601_%28cropped%29.tiff/lossy-page1-250px-KITLV_A94_-_Pakoe_Boewono_IX%2C_soesoehoenan_van_Soerakarta_in_hofkledij%2C_KITLV_82601_%28cropped%29.tiff.jpg"
+  },
+  {
+    id: 9,
+    nama: "Pakubuwana X",
+    namaKecil: "Raden Mas Sayyidin Malikul Kusna",
+    periode: "1893 – 1939",
+    lahirWafat: "29 Nov 1866 – 20 Feb 1939",
+    ayah: "Pakubuwana IX",
+    ibu: "GKR Pakubuwana (KRAy Kustiyah)",
+    gelarLain: "Sinuhun Ingkang Minulya saha Ingkang Wicaksana",
+    keterangan: "Pahlawan Nasional Indonesia dan raja paling berpengaruh dalam sejarah Keraton Surakarta. Memimpin selama 46 tahun — terpanjang dalam dinasti — dan membawa keraton ke puncak kemewahan, pengaruh budaya, serta gerakan sosial. Mendukung kebangkitan nasional Indonesia.",
+    highlight: true,
+    badges: ["glory", "hero"],
+    initial: "X",
+    foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/COLLECTIE_TROPENMUSEUM_Portret_van_Pakoe_Boewono_X_soesoehoenan_van_Soerakarta_TMnr_10001886_%28cropped%29.jpg/250px-COLLECTIE_TROPENMUSEUM_Portret_van_Pakoe_Boewono_X_soesoehoenan_van_Soerakarta_TMnr_10001886_%28cropped%29.jpg"   // Contoh: "images/pb10.jpg"
+  },
+  {
+    id: 10,
+    nama: "Pakubuwana XI",
+    namaKecil: "Raden Mas Ontoseno",
+    periode: "1939 – 1945",
+    lahirWafat: "1 Feb 1886 – 1 Jun 1945",
+    ayah: "Pakubuwana X",
+    ibu: "KRAy Mandayaretna",
+    gelarLain: "—",
+    keterangan: "Memerintah di masa-masa sulit pendudukan Jepang (1942–1945). Keraton berjuang mempertahankan tradisi di tengah gejolak perang dan perubahan drastis kekuasaan di Asia.",
+    highlight: false,
+    badges: [],
+    initial: "XI",
+    foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Pakubuwono_XI_in_1940s.jpg/250px-Pakubuwono_XI_in_1940s.jpg"
+  },
+  {
+    id: 11,
+    nama: "Pakubuwana XII",
+    namaKecil: "Raden Mas Suryo Guritno",
+    periode: "1945 – 2004",
+    lahirWafat: "14 Apr 1925 – 11 Jun 2004",
+    ayah: "Pakubuwana XI",
+    ibu: "GKR Pakubuwana (KRAy Kuspariyah)",
+    gelarLain: "Sinuhun Hamardika",
+    keterangan: "Tonggak bersejarah dinasti di era modern. Menyatakan bergabung dengan Republik Indonesia segera setelah proklamasi kemerdekaan, menjadi Kepala Daerah Istimewa Surakarta, dan menjadi bagian Delegasi Indonesia dalam Konferensi Meja Bundar (KMB) 1949 di Den Haag.",
+    highlight: true,
+    badges: ["modern", "hero"],
+    initial: "XII",
+    foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/COLLECTIE_TROPENMUSEUM_Pakoe_Boewono_XII_de_Susuhunan_van_Solo_in_de_kraton_TMnr_60052129.jpg/250px-COLLECTIE_TROPENMUSEUM_Pakoe_Boewono_XII_de_Susuhunan_van_Solo_in_de_kraton_TMnr_60052129.jpg"   // Contoh: "images/pb12.jpg"
+  },
+  {
+    id: 12,
+    nama: "Pakubuwana XIII",
+    namaKecil: "Raden Mas Suryo Partono",
+    periode: "2004 – 2025",
+    lahirWafat: "28 Jun 1948 – 2 Nov 2025",
+    ayah: "Pakubuwana XII",
+    ibu: "KRAy Pradapaningrum",
+    gelarLain: "—",
+    keterangan: "Raja Kesunanan Surakarta pada masa modern setelah wafatnya Pakubuwana XII. Memimpin keraton selama dua dekade dan menjaga keberlangsungan tradisi budaya Jawa di era globalisasi.",
+    highlight: false,
+    badges: [],
+    initial: "XIII",
+    foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Tingalan_Jumenengan_Dalem_ke-13_Susuhunan_Pakubuwono_XIII_%28cropped%29.jpg/250px-Tingalan_Jumenengan_Dalem_ke-13_Susuhunan_Pakubuwono_XIII_%28cropped%29.jpg"
+  },
+  {
+    id: 13,
+    nama: "Pakubuwana XIV",
+    namaKecil: "Raden Mas Suryo Aryo Mustiko",
+    periode: "2025 – sekarang",
+    lahirWafat: "26 Sep 2002 – sekarang",
+    ayah: "Pakubuwana XIII",
+    ibu: "GKR Pakubuwana",
+    gelarLain: "—",
+    keterangan: "Dinobatkan sebagai Pakubuwana XIV pada 15 November 2025 dan menjadi raja/petahana Kesunanan Surakarta saat ini. Raja termuda dalam sejarah dinasti modern, membawa harapan baru bagi kelestarian budaya Keraton Surakarta.",
+    highlight: false,
+    badges: ["current"],
+    initial: "XIV",
+    foto: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Sri_Susuhunan_Pakubuwana_XIV.jpg/250px-Sri_Susuhunan_Pakubuwana_XIV.jpg"
+  }
+];
+
+function avatarHTML(raja, isHighlight) {
+  const cls = isHighlight ? 'raja-avatar highlight-avatar' : 'raja-avatar';
+  const imgTag = raja.foto
+    ? `<img src="${raja.foto}" alt="Foto ${raja.nama}" onerror="this.style.display='none'">`
+    : '';
+  return `<div class="${cls}">${imgTag}${raja.foto ? '' : raja.initial}</div>`;
+}
+
+function modalAvatarHTML(raja) {
+  const imgTag = raja.foto
+    ? `<img src="${raja.foto}" alt="Foto ${raja.nama}" onerror="this.style.display='none'">`
+    : '';
+  return `
+    <div class="modal-avatar-wrap">
+      <div class="modal-avatar">${imgTag}${raja.foto ? '' : raja.initial}</div>
+      <div class="modal-avatar-info">
+        <div class="modal-avatar-name">${raja.nama}</div>
+        <div class="modal-avatar-period">Masa pemerintahan: ${raja.periode}</div>
+      </div>
+    </div>
+  `;
+}
+const badgeConfig = {
+  founder: { label: "Pendiri", cls: "badge-founder" },
+  hero:    { label: "Pahlawan Nasional", cls: "badge-hero" },
+  glory:   { label: "Masa Kejayaan", cls: "badge-glory" },
+  modern:  { label: "Era Indonesia", cls: "badge-modern" },
+  current: { label: "Raja Petahana", cls: "badge-current" }
+};
+
+function renderBadges(badges) {
+  return badges.map(b => {
+    const cfg = badgeConfig[b];
+    return `<span class="badge ${cfg.cls}">${cfg.label}</span>`;
+  }).join('');
+}
+
+/* ─────────────────────────────────────────────
+   RENDER TIMELINE
+──────────────────────────────────────────────── */
+function buildTimeline() {
+  const container = document.getElementById('timeline-content');
+  let html = '';
+
+  rajaData.forEach((raja, idx) => {
+    const side = idx % 2 === 0 ? 'left' : 'right';
+    const isHighlight = raja.highlight;
+    const cardClasses = ['raja-card', isHighlight ? 'highlight' : ''].filter(Boolean).join(' ');
+    const hlClass = isHighlight ? 'highlight' : '';
+    const previewText = raja.keterangan.length > 120 ? raja.keterangan.substring(0, 115) + '...' : raja.keterangan;
+
+    const cardHTML = `
+      <div class="${cardClasses}" data-id="${raja.id}">
+        <div class="raja-num">${raja.initial}</div>
+        <div class="card-header">
+          ${avatarHTML(raja, isHighlight)}
+          <div class="card-meta">
+            <div class="raja-period">${raja.periode}</div>
+            <div class="raja-name">${raja.nama}</div>
+          </div>
+        </div>
+        ${raja.badges.length ? `<div class="card-badges">${renderBadges(raja.badges)}</div>` : ''}
+        <div class="card-preview">${previewText}</div>
+        <div class="card-footer">
+          <div class="card-lineage">Ayah: <span>${raja.ayah}</span></div>
+          <button class="card-expand-btn" data-id="${raja.id}">
+            Selengkapnya
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+    `;
+
+    html += `
+      <div class="timeline-row ${side} ${hlClass} reveal">
+        <div class="tl-card-wrap">${cardHTML}</div>
+        <div class="tl-center">
+          <div class="tl-node"></div>
+          <div class="tl-connector"></div>
+          <div class="tl-year-badge">${raja.periode.split(' ')[0]}</div>
+        </div>
+        <div class="tl-empty"></div>
+      </div>
+    `;
+  });
+
+  container.innerHTML = html;
+}
+
+/* ─────────────────────────────────────────────
+   MODAL
+──────────────────────────────────────────────── */
+function openModal(id) {
+  const raja = rajaData.find(r => r.id === parseInt(id));
+  if (!raja) return;
+
+  document.getElementById('mEyebrow').textContent = `Raja ke-${raja.id} · Dinasti Pakubuwono`;
+  document.getElementById('mTitle').innerHTML = modalAvatarHTML(raja);
+  document.getElementById('mPeriod').style.display = 'none';
+
+  document.getElementById('mGrid').innerHTML = `
+    <div class="modal-field">
+      <div class="modal-field-label">Nama Kecil</div>
+      <div class="modal-field-value">${raja.namaKecil}</div>
+    </div>
+    <div class="modal-field">
+      <div class="modal-field-label">Lahir – Wafat</div>
+      <div class="modal-field-value">${raja.lahirWafat}</div>
+    </div>
+    <div class="modal-field">
+      <div class="modal-field-label">Ayah</div>
+      <div class="modal-field-value">${raja.ayah}</div>
+    </div>
+    <div class="modal-field">
+      <div class="modal-field-label">Ibu</div>
+      <div class="modal-field-value">${raja.ibu}</div>
+    </div>
+    <div class="modal-field" style="grid-column: 1 / -1">
+      <div class="modal-field-label">Gelar Lain</div>
+      <div class="modal-field-value">${raja.gelarLain}</div>
+    </div>
+  `;
+
+  document.getElementById('mKeterangan').innerHTML = `
+    <div class="modal-keterangan">
+      <p>${raja.keterangan}</p>
+    </div>
+  `;
+
+  document.getElementById('mBadges').innerHTML = raja.badges.length
+    ? renderBadges(raja.badges)
+    : '';
+
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ─────────────────────────────────────────────
+   INIT
+──────────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  buildTimeline();
+
+  // Reveal observer
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Card & button click → open modal
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.card-expand-btn');
+    const card = e.target.closest('.raja-card');
+    if (btn) {
+      e.stopPropagation();
+      openModal(btn.dataset.id);
+    } else if (card) {
+      openModal(card.dataset.id);
+    }
+  });
+
+  // Close modal
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('modalOverlay').addEventListener('click', (e) => {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+});
+</script>
+</body>
+</html>

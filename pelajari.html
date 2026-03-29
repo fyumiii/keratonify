@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perjanjian Giyanti — Pelajari · Keratonify</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink:        '#0F0E17',
+          cream:      '#FBF7F0',
+          'cream-2':  '#F4EDE1',
+          gold:       '#C9A84C',
+          'gold-light':'#E2C47A',
+          sienna:     '#8B3A2A',
+          sage:       '#3B5249',
+          mid:        '#5A5468',
+        },
+        fontFamily: {
+          serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          sans:  ['Outfit', 'sans-serif'],
+        },
+      }
+    }
+  }
+</script>
+<style>
+  :root {
+    --gold:       #C9A84C;
+    --gold-light: #E2C47A;
+    --gold-pale:  rgba(201,168,76,0.12);
+    --ink:        #0F0E17;
+    --cream:      #FBF7F0;
+    --sienna:     #8B3A2A;
+    --white:      #FFFFFF;
+    --mid:        #5A5468;
+    --border:     rgba(201,168,76,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Outfit', sans-serif; background: var(--cream); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* ─── NAVBAR ─── */
+  #nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    transition: all 0.35s ease;
+  }
+  #nav.scrolled .nav-inner {
+    padding-top: 0.9rem; padding-bottom: 0.9rem;
+    background: rgba(15,14,23,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 5%;
+    transition: padding 0.3s;
+  }
+  .logo-mark {
+    width: 36px; height: 36px;
+    background: var(--gold); border-radius: 6px;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700;
+    color: #fff; letter-spacing: 0.5px;
+  }
+  .logo-text span { color: var(--gold); }
+  .nav-links { display: flex; align-items: center; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.875rem; font-weight: 500;
+    color: rgba(255,255,255,0.75); letter-spacing: 0.3px;
+    text-decoration: none; transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+    height: 1.5px; background: var(--gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.25s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    color: var(--ink) !important; background: var(--gold);
+    padding: 0.45rem 1.2rem; border-radius: 6px;
+    font-weight: 600 !important; font-size: 0.78rem !important;
+    letter-spacing: 0.5px; transition: background 0.2s !important;
+  }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover { background: var(--gold-light) !important; }
+
+  /* ─── HERO ─── */
+  .hero-page {
+    min-height: 52vh;
+    background: var(--ink);
+    position: relative; overflow: hidden;
+    display: flex; align-items: flex-end;
+    padding-bottom: 4rem;
+  }
+  .hero-page-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(160deg, rgba(201,168,76,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 50%, rgba(139,58,42,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  /* Ruled lines texture like #solusi */
+  .hero-page::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(
+      180deg,
+      rgba(255,255,255,0.02) 0px,
+      rgba(255,255,255,0.02) 1px,
+      transparent 1px,
+      transparent 56px
+    );
+    pointer-events: none;
+  }
+  /* Decorative large italic watermark */
+  .hero-watermark {
+    position: absolute; right: 4%; bottom: -1rem;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(5rem, 14vw, 13rem);
+    font-weight: 900; font-style: italic;
+    color: rgba(201,168,76,0.045);
+    line-height: 1; pointer-events: none; user-select: none;
+    white-space: nowrap;
+  }
+
+  /* ─── BREADCRUMB ─── */
+  .breadcrumb {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: rgba(255,255,255,0.3); margin-bottom: 2rem;
+  }
+  .breadcrumb a { color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.2s; }
+  .breadcrumb a:hover { color: var(--gold); }
+  .breadcrumb span { color: var(--gold); }
+  .breadcrumb-sep { opacity: 0.3; }
+
+  /* ─── LABEL TAG (matching .tag from design system) ─── */
+  .page-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 1.8px;
+    text-transform: uppercase; color: var(--sienna);
+    background: rgba(139,58,42,0.1);
+    border: 1px solid rgba(139,58,42,0.2);
+    padding: 0.3rem 0.85rem; border-radius: 100px;
+    margin-bottom: 1.25rem;
+  }
+
+  /* ─── CONTENT SECTION ─── */
+  .content-wrap {
+    max-width: 780px;
+  }
+  .prose-section {
+    padding: 5rem 0;
+  }
+  .section-eyebrow {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 1.25rem;
+  }
+  .section-eyebrow-label {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--sienna);
+  }
+  .section-eyebrow-line {
+    flex: 1; height: 1px; background: rgba(139,58,42,0.15);
+  }
+  .prose-body {
+    font-size: 1rem; font-weight: 300; line-height: 1.9;
+    color: var(--mid);
+  }
+  .prose-body + .prose-body { margin-top: 1.25rem; }
+
+  /* ─── HIGHLIGHT CARD (matching tl-card look) ─── */
+  .highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    background: var(--ink);
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+  .highlight-card {
+    padding: 2rem 1.75rem;
+    border-right: 1px solid rgba(201,168,76,0.1);
+    position: relative;
+    transition: background 0.25s;
+  }
+  .highlight-card:last-child { border-right: none; }
+  .highlight-card:hover { background: rgba(201,168,76,0.04); }
+  .hc-icon {
+    width: 36px; height: 36px;
+    background: rgba(201,168,76,0.1);
+    border-radius: 6px;
+    display: grid; place-items: center;
+    margin-bottom: 1rem;
+  }
+  .hc-icon svg { width: 16px; height: 16px; color: var(--gold); }
+  .hc-label {
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.4rem;
+  }
+  .hc-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: #fff; line-height: 1.3; margin-bottom: 0.5rem;
+  }
+  .hc-desc {
+    font-size: 0.8rem; font-weight: 300;
+    color: rgba(255,255,255,0.4); line-height: 1.65;
+  }
+
+  /* ─── QUOTE SECTION ─── */
+  .quote-block {
+    position: relative;
+    background: var(--ink);
+    border-radius: 14px;
+    padding: 3.5rem 3rem 3rem;
+    border: 1px solid rgba(201,168,76,0.15);
+    overflow: hidden;
+  }
+  .quote-block::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.2));
+    border-radius: 4px 0 0 4px;
+  }
+  .quote-block::after {
+    content: '"';
+    position: absolute; top: 1.5rem; right: 2.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 7rem; font-weight: 900; line-height: 1;
+    color: rgba(201,168,76,0.06); pointer-events: none;
+  }
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+    font-weight: 400; font-style: italic;
+    color: #fff; line-height: 1.55;
+    position: relative; z-index: 1;
+    max-width: 680px;
+  }
+  .quote-source {
+    display: flex; align-items: center; gap: 12px;
+    margin-top: 1.75rem;
+  }
+  .quote-source-line {
+    width: 24px; height: 1.5px; background: var(--gold); opacity: 0.5;
+  }
+  .quote-source-text {
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ─── BUTTON STYLES (matching design system exactly) ─── */
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 0.8rem 1.8rem;
+    border-radius: 6px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.875rem; font-weight: 600;
+    letter-spacing: 0.3px;
+    border: none; cursor: pointer; text-decoration: none;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 20px rgba(201,168,76,0.25);
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 28px rgba(201,168,76,0.35);
+  }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent;
+    color: var(--gold);
+    padding: 0.8rem 1.8rem;
+    border-radius: 6px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.875rem; font-weight: 600;
+    letter-spacing: 0.3px;
+    border: 1.5px solid var(--gold); cursor: pointer; text-decoration: none;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+  }
+  .btn-outline:hover {
+    background: var(--gold);
+    color: var(--ink);
+    transform: translateY(-2px);
+  }
+
+  /* ─── PROGRESS / READING BAR ─── */
+  #reading-bar {
+    position: fixed; top: 0; left: 0; z-index: 1001;
+    height: 2.5px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    width: 0%; transition: width 0.1s linear;
+  }
+
+  /* ─── SECTION DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(139,58,42,0.2), transparent);
+    margin: 3.5rem 0;
+  }
+
+  /* ─── SIDEBAR LAYOUT ─── */
+  .article-layout {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 4rem;
+    align-items: start;
+  }
+  .article-sidebar {
+    position: sticky; top: 100px;
+  }
+  .sidebar-toc {
+    background: #fff;
+    border: 1px solid rgba(15,14,23,0.08);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .sidebar-toc-title {
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 1.8px; text-transform: uppercase;
+    color: var(--mid); margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(15,14,23,0.07);
+  }
+  .toc-list { list-style: none; display: flex; flex-direction: column; gap: 0.25rem; }
+  .toc-list a {
+    display: block;
+    font-size: 0.82rem; font-weight: 400;
+    color: var(--mid); text-decoration: none;
+    padding: 0.35rem 0.6rem; border-radius: 5px;
+    transition: all 0.2s;
+  }
+  .toc-list a:hover { background: rgba(201,168,76,0.08); color: var(--ink); }
+  .toc-list a.active { background: rgba(201,168,76,0.1); color: var(--gold); font-weight: 500; }
+
+  .sidebar-meta {
+    background: #fff;
+    border: 1px solid rgba(15,14,23,0.08);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+  .meta-row {
+    display: flex; flex-direction: column; gap: 0.25rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(15,14,23,0.06);
+  }
+  .meta-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .meta-row:first-child { padding-top: 0; }
+  .meta-label {
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: rgba(90,84,104,0.5);
+  }
+  .meta-val {
+    font-size: 0.85rem; font-weight: 500; color: var(--ink);
+  }
+
+  /* ─── NAVIGATION BOTTOM ─── */
+  .nav-bottom {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--ink);
+    border-radius: 14px;
+    padding: 2rem 2.5rem;
+    border: 1px solid rgba(201,168,76,0.12);
+    gap: 2rem;
+  }
+  .nav-bottom-item {
+    display: flex; flex-direction: column; gap: 0.3rem;
+    flex: 1;
+  }
+  .nav-bottom-item.right { align-items: flex-end; text-align: right; }
+  .nav-dir {
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: rgba(255,255,255,0.25); display: flex; align-items: center; gap: 6px;
+  }
+  .nav-dir.right { flex-direction: row-reverse; }
+  .nav-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700;
+    color: #fff; line-height: 1.3;
+  }
+  .nav-divider-v {
+    width: 1px; height: 48px;
+    background: rgba(201,168,76,0.15);
+    flex-shrink: 0;
+  }
+  a.nav-link-wrap {
+    text-decoration: none; transition: opacity 0.2s;
+  }
+  a.nav-link-wrap:hover .nav-title { color: var(--gold); }
+
+  /* ─── REVEAL ANIMATION ─── */
+  .reveal {
+    opacity: 0; transform: translateY(22px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #090810;
+    padding: 3.5rem 0 2rem;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 0.75rem;
+  }
+  .footer-bottom p { font-size: 0.72rem; font-weight: 300; color: rgba(255,255,255,0.2); }
+  .footer-bottom span { color: var(--gold); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .article-layout { grid-template-columns: 1fr; }
+    .article-sidebar { position: static; }
+    .highlight-grid { grid-template-columns: 1fr; }
+    .highlight-card { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.1); }
+    .highlight-card:last-child { border-bottom: none; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .quote-block { padding: 2.5rem 1.75rem 2rem; }
+    .nav-bottom { flex-direction: column; align-items: flex-start; }
+    .nav-bottom-item.right { align-items: flex-start; text-align: left; }
+    .nav-divider-v { width: 48px; height: 1px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Reading Progress Bar -->
+<div id="reading-bar"></div>
+
+<!-- ── NAVBAR ─────────────────────────────────────────── -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+      <div class="logo-mark">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg>
+      </div>
+      <span class="logo-text">Keraton<span>ify</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html#masalah">Masalah</a></li>
+      <li><a href="index.html#solusi">Solusi</a></li>
+      <li><a href="index.html#fitur">Fitur</a></li>
+      <li><a href="index.html#timeline">Timeline</a></li>
+      <li><a href="#" class="nav-cta">Mulai Jelajah</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── HERO PAGE ───────────────────────────────────────── -->
+<section class="hero-page" style="padding-top: 7rem;">
+  <div class="hero-page-bg"></div>
+  <div class="hero-watermark">Giyanti</div>
+  <div style="max-width:1200px; margin:0 auto; padding:0 5%; position:relative; z-index:2; width:100%;">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="index.html">Beranda</a>
+      <svg class="breadcrumb-sep" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      <a href="index.html#timeline">Timeline</a>
+      <svg class="breadcrumb-sep" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      <span>Perjanjian Giyanti</span>
+    </div>
+
+    <!-- Tag -->
+    <div class="page-tag">
+      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Perjalanan Sejarah
+    </div>
+
+    <!-- Title -->
+    <h1 style="font-family:'Playfair Display',serif; font-size:clamp(2.2rem,5vw,4rem); font-weight:900; color:#fff; line-height:1.1; letter-spacing:-1px; max-width:720px; margin-bottom:1.25rem;">
+      Perjanjian<br><em style="color:var(--gold); font-style:italic;">Giyanti</em>
+    </h1>
+
+    <!-- Subtitle -->
+    <p style="font-size:1rem; font-weight:300; color:rgba(255,255,255,0.55); max-width:560px; line-height:1.8; margin-bottom:2rem;">
+      Titik balik sejarah Jawa: bagaimana perjanjian satu malam membelah Kerajaan Mataram menjadi dua kekuatan yang bertahan hingga hari ini.
+    </p>
+
+    <!-- Hero meta row -->
+    <div style="display:flex; align-items:center; gap:2rem; flex-wrap:wrap;">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <div style="width:1.5px; height:36px; background:linear-gradient(to bottom, var(--gold), transparent);"></div>
+        <div>
+          <div style="font-size:0.7rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:rgba(255,255,255,0.3);">Tanggal</div>
+          <div style="font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; color:#fff;">13 Feb 1755</div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <div style="width:1.5px; height:36px; background:linear-gradient(to bottom, var(--gold), transparent);"></div>
+        <div>
+          <div style="font-size:0.7rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:rgba(255,255,255,0.3);">Lokasi</div>
+          <div style="font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; color:#fff;">Desa Giyanti, Jawa Tengah</div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <div style="width:1.5px; height:36px; background:linear-gradient(to bottom, var(--gold), transparent);"></div>
+        <div>
+          <div style="font-size:0.7rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:rgba(255,255,255,0.3);">Estimasi Baca</div>
+          <div style="font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; color:#fff;">7 Menit</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── MAIN CONTENT ────────────────────────────────────── -->
+<main>
+  <div style="max-width:1200px; margin:0 auto; padding:0 5%;">
+    <div class="article-layout" style="padding: 4.5rem 0 5rem;">
+
+      <!-- LEFT: Article Body -->
+      <article>
+
+        <!-- Highlight Cards -->
+        <div class="highlight-grid reveal" style="margin-bottom:3.5rem;">
+          <!-- Card 1: Tahun -->
+          <div class="highlight-card">
+            <div class="hc-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div class="hc-label">Tahun</div>
+            <div class="hc-value">13 Februari 1755</div>
+            <div class="hc-desc">Perjanjian ditandatangani di Desa Giyanti, menandai perpecahan resmi Mataram.</div>
+          </div>
+          <!-- Card 2: Tokoh -->
+          <div class="highlight-card">
+            <div class="hc-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="hc-label">Tokoh Kunci</div>
+            <div class="hc-value">Pakubuwana III & Mangkubumi</div>
+            <div class="hc-desc">Dua penguasa yang menjadi titik pisah warisan Mataram Islam.</div>
+          </div>
+          <!-- Card 3: Dampak -->
+          <div class="highlight-card">
+            <div class="hc-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div class="hc-label">Dampak Utama</div>
+            <div class="hc-value">Lahirnya 2 Kerajaan Baru</div>
+            <div class="hc-desc">Kasunanan Surakarta dan Kesultanan Yogyakarta berdiri sebagai entitas terpisah.</div>
+          </div>
+        </div>
+
+        <!-- Section: Latar Belakang -->
+        <div id="sec-latar" class="reveal">
+          <div class="section-eyebrow">
+            <span class="section-eyebrow-label">Latar Belakang</span>
+            <div class="section-eyebrow-line"></div>
+          </div>
+          <h2 style="font-family:'Playfair Display',serif; font-size:clamp(1.5rem,2.5vw,2rem); font-weight:700; color:var(--ink); line-height:1.25; margin-bottom:1.25rem;">
+            Akar Perpecahan <em style="color:var(--sienna); font-style:italic;">Mataram</em>
+          </h2>
+          <p class="prose-body">
+            Kerajaan Mataram Islam, yang didirikan oleh Panembahan Senopati pada abad ke-16, mencapai puncak kejayaannya di bawah Sultan Agung (1613–1645). Namun sepeninggal Sultan Agung, kerajaan ini mulai mengalami kemunduran akibat konflik internal yang tak kunjung mereda, perebutan tahta antaranggota keluarga kerajaan, dan campur tangan VOC (Vereenigde Oost-Indische Compagnie) yang semakin dalam.
+          </p>
+          <p class="prose-body" style="margin-top:1.25rem;">
+            Pada masa pemerintahan Pakubuwana II (1726–1749), situasi semakin memburuk. Perang suksesi pertama dan kedua telah menguras kekuatan kerajaan. Pakubuwana II bahkan terpaksa memindahkan pusat kerajaan dari Kartasura ke Surakarta pada 1745 setelah istana lama dijarah dalam pemberontakan. Di sinilah benih Perjanjian Giyanti mulai tumbuh—dari ketidakstabilan yang bertahun-tahun tidak terpecahkan.
+          </p>
+          <p class="prose-body" style="margin-top:1.25rem;">
+            Pangeran Mangkubumi, adik tiri Pakubuwana II, adalah sosok yang paling vokal menentang dominasi VOC di Mataram. Beliau memimpin perlawanan bersenjata yang berlarut-larut, mengguncang stabilitas seluruh wilayah kekuasaan Mataram dan memaksa semua pihak untuk mencari jalan keluar diplomatik.
+          </p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Section: Peristiwa -->
+        <div id="sec-peristiwa" class="reveal">
+          <div class="section-eyebrow">
+            <span class="section-eyebrow-label">Peristiwa</span>
+            <div class="section-eyebrow-line"></div>
+          </div>
+          <h2 style="font-family:'Playfair Display',serif; font-size:clamp(1.5rem,2.5vw,2rem); font-weight:700; color:var(--ink); line-height:1.25; margin-bottom:1.25rem;">
+            Malam yang <em style="color:var(--sienna); font-style:italic;">Mengubah Jawa</em>
+          </h2>
+          <p class="prose-body">
+            Pada tanggal 13 Februari 1755, di sebuah desa kecil bernama Giyanti (kini masuk wilayah Kabupaten Karanganyar, Jawa Tengah), sebuah perjanjian bersejarah ditandatangani. Proses negosiasi berlangsung alot selama berbulan-bulan, difasilitasi oleh VOC di bawah Gubernur Jenderal Jacob Mossel. VOC memiliki kepentingan kuat untuk mengakhiri konflik yang terus merugikan kegiatan perdagangan mereka.
+          </p>
+          <p class="prose-body" style="margin-top:1.25rem;">
+            Isi perjanjian membagi wilayah Mataram menjadi dua bagian: wilayah barat menjadi Kesultanan Yogyakarta di bawah Pangeran Mangkubumi—yang kemudian bergelar Sultan Hamengkubuwana I—dan wilayah timur tetap menjadi Kasunanan Surakarta di bawah Pakubuwana III. Pembagian ini bukan sekadar pembagian wilayah administrasi; ini adalah pembelahan jiwa budaya Jawa menjadi dua pusat gravitasi yang akan saling bersaing sekaligus saling melengkapi selama lebih dari dua abad ke depan.
+          </p>
+          <p class="prose-body" style="margin-top:1.25rem;">
+            Garis batas yang ditetapkan dalam perjanjian ini cukup rumit, mencakup pembagian desa-desa, sumber daya alam, serta hak-hak penggunaan tanah lungguh. VOC sendiri tetap mempertahankan hak-hak istimewanya atas perdagangan dan pengaruh politik di kedua kerajaan baru tersebut—sebuah kondisi yang menunjukkan betapa besar intervensi kekuatan asing dalam menentukan nasib Jawa.
+          </p>
+        </div>
+
+        <!-- Quote Section -->
+        <div class="quote-block reveal" style="margin: 3rem 0;">
+          <p class="quote-text">
+            Perjanjian Giyanti bukan sekadar pembagian tanah. Ia adalah momen di mana sebuah peradaban memilih untuk bertahan hidup dalam dua bentuk, daripada lenyap dalam satu pertempuran yang tak berujung.
+          </p>
+          <div class="quote-source">
+            <div class="quote-source-line"></div>
+            <span class="quote-source-text">Dr. M. Ricklefs — <em>A History of Modern Indonesia</em>, 1993</span>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Section: Dampak -->
+        <div id="sec-dampak" class="reveal">
+          <div class="section-eyebrow">
+            <span class="section-eyebrow-label">Dampak</span>
+            <div class="section-eyebrow-line"></div>
+          </div>
+          <h2 style="font-family:'Playfair Display',serif; font-size:clamp(1.5rem,2.5vw,2rem); font-weight:700; color:var(--ink); line-height:1.25; margin-bottom:1.25rem;">
+            Warisan yang <em style="color:var(--sienna); font-style:italic;">Bertahan Hingga Kini</em>
+          </h2>
+          <p class="prose-body">
+            Dampak Perjanjian Giyanti terasa jauh melampaui peristiwa politiknya sendiri. Secara kultural, pembelahan ini justru memicu perkembangan seni dan tradisi yang kaya di kedua kerajaan. Surakarta dan Yogyakarta masing-masing mengembangkan gaya tari, musik gamelan, dan batik yang khas—dua "dialek budaya" dari satu bahasa Jawa yang sama.
+          </p>
+          <p class="prose-body" style="margin-top:1.25rem;">
+            Kasunanan Surakarta, dengan istana Keraton Surakarta Hadiningrat sebagai pusatnya, menjadi penjaga tradisi yang konservatif sekaligus inovatif. Dari istana inilah lahir berbagai karya sastra Jawa klasik, pengembangan seni pewayangan, dan kodifikasi tata krama keraton yang masih dipelajari hingga hari ini.
+          </p>
+          <p class="prose-body" style="margin-top:1.25rem;">
+            Secara geopolitik, perjanjian ini juga mempertegas posisi VOC sebagai kekuatan yang "di atas" keduanya—sebuah preseden yang kelak dimanfaatkan Belanda untuk semakin mempererat cengkeramannya atas seluruh Nusantara. Namun di sisi lain, keberadaan dua kerajaan yang saling bersaing justru menjaga agar warisan budaya Jawa tidak terkonsentrasi di satu tangan, sehingga lebih tahan terhadap guncangan sejarah.
+          </p>
+
+          <!-- Inline stat cards -->
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:2.5rem;">
+            <div style="background:#fff; border:1px solid rgba(15,14,23,0.08); border-radius:10px; padding:1.25rem 1rem; text-align:center;">
+              <div style="font-family:'Playfair Display',serif; font-size:2rem; font-weight:900; color:var(--gold); letter-spacing:-1px;">270+</div>
+              <div style="font-size:0.78rem; font-weight:500; color:var(--mid); margin-top:0.25rem;">Tahun berlalu sejak perjanjian</div>
+            </div>
+            <div style="background:#fff; border:1px solid rgba(15,14,23,0.08); border-radius:10px; padding:1.25rem 1rem; text-align:center;">
+              <div style="font-family:'Playfair Display',serif; font-size:2rem; font-weight:900; color:var(--gold); letter-spacing:-1px;">2</div>
+              <div style="font-size:0.78rem; font-weight:500; color:var(--mid); margin-top:0.25rem;">Kerajaan berdiri hingga kini</div>
+            </div>
+            <div style="background:#fff; border:1px solid rgba(15,14,23,0.08); border-radius:10px; padding:1.25rem 1rem; text-align:center;">
+              <div style="font-family:'Playfair Display',serif; font-size:2rem; font-weight:900; color:var(--gold); letter-spacing:-1px;">1</div>
+              <div style="font-size:0.78rem; font-weight:500; color:var(--mid); margin-top:0.25rem;">Dokumen yang mengubah Jawa</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Bottom Navigation -->
+        <div class="nav-bottom reveal">
+          <a href="index.html#timeline" class="nav-link-wrap" style="flex:1; display:block;">
+            <div class="nav-bottom-item">
+              <span class="nav-dir">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                Kembali ke Timeline
+              </span>
+              <span class="nav-title">Alur Sejarah Keraton Surakarta</span>
+            </div>
+          </a>
+          <div class="nav-divider-v"></div>
+          <a href="#" class="nav-link-wrap" style="flex:1; display:block;">
+            <div class="nav-bottom-item right">
+              <span class="nav-dir right">
+                Materi Selanjutnya
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </span>
+              <span class="nav-title">Berdirinya Keraton Surakarta · 1745</span>
+            </div>
+          </a>
+        </div>
+
+      </article>
+
+      <!-- RIGHT: Sidebar -->
+      <aside class="article-sidebar">
+
+        <!-- Table of Contents -->
+        <div class="sidebar-toc reveal">
+          <div class="sidebar-toc-title">Daftar Isi</div>
+          <ul class="toc-list">
+            <li><a href="#sec-latar" id="toc-latar">Latar Belakang</a></li>
+            <li><a href="#sec-peristiwa" id="toc-peristiwa">Peristiwa</a></li>
+            <li><a href="#sec-dampak" id="toc-dampak">Dampak</a></li>
+          </ul>
+        </div>
+
+        <!-- Article Meta -->
+        <div class="sidebar-meta reveal">
+          <div class="meta-row">
+            <span class="meta-label">Periode</span>
+            <span class="meta-val">1745 — Abad ke-18</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Kategori</span>
+            <span class="meta-val">Politik & Diplomasi</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Tokoh Utama</span>
+            <span class="meta-val">Pakubuwana III, Sultan Hamengkubuwana I, VOC</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Lokasi</span>
+            <span class="meta-val">Desa Giyanti, Karanganyar, Jawa Tengah</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Hasil</span>
+            <span class="meta-val">Terbentuknya Kasunanan Surakarta & Kesultanan Yogyakarta</span>
+          </div>
+        </div>
+
+        <!-- CTA Sidebar -->
+        <div style="margin-top:1.5rem; background:var(--ink); border-radius:12px; padding:1.5rem; border:1px solid rgba(201,168,76,0.15);" class="reveal">
+          <div style="font-size:0.72rem; font-weight:600; letter-spacing:1.8px; text-transform:uppercase; color:var(--gold); margin-bottom:0.75rem;">Uji Pemahamanmu</div>
+          <p style="font-size:0.82rem; font-weight:300; color:rgba(255,255,255,0.45); line-height:1.7; margin-bottom:1.25rem;">Sudah membaca sampai sini? Coba kuis singkat tentang Perjanjian Giyanti.</p>
+          <a href="#" class="btn-primary" style="width:100%; justify-content:center; font-size:0.8rem; padding:0.65rem 1rem;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Mulai Kuis
+          </a>
+        </div>
+
+      </aside>
+
+    </div><!-- .article-layout -->
+  </div><!-- container -->
+</main>
+
+<!-- ── FOOTER ──────────────────────────────────────────── -->
+<footer>
+  <div style="max-width:1200px; margin:0 auto; padding:0 5%;">
+    <div class="footer-bottom">
+      <p>© 2025 <span>Keratonify</span>. Dibuat dengan dedikasi untuk Kota Solo.</p>
+      <p>Lestarikan Budaya · Banggakan Sejarah</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+
+const bar = document.getElementById('reading-bar');
+window.addEventListener('scroll', () => {
+  const doc = document.documentElement;
+  const scrollTop = doc.scrollTop || document.body.scrollTop;
+  const height = doc.scrollHeight - doc.clientHeight;
+  bar.style.width = (scrollTop / height * 100) + '%';
+}, { passive: true });
+
+
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+revealEls.forEach(el => io.observe(el));
+
+
+const sections = ['sec-latar','sec-peristiwa','sec-dampak'];
+const tocLinks  = { 'sec-latar':'toc-latar','sec-peristiwa':'toc-peristiwa','sec-dampak':'toc-dampak' };
+
+const tocObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    const tocId = tocLinks[e.target.id];
+    if (tocId) {
+      document.getElementById(tocId)?.classList.toggle('active', e.isIntersecting);
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+
+sections.forEach(id => {
+  const el = document.getElementById(id);
+  if (el) tocObserver.observe(el);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Materi — Keratonify | Sejarah Keraton Surakarta Hadiningrat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:        #0F0E17;
+  --cream:      #FBF7F0;
+  --cream-2:    #F4EDE1;
+  --gold:       #C9A84C;
+  --gold-light: #E2C47A;
+  --gold-pale:  rgba(201,168,76,0.12);
+  --sienna:     #8B3A2A;
+  --sienna-light:#B24C38;
+  --sage:       #3B5249;
+  --white:      #FFFFFF;
+  --mid:        #5A5468;
+  --border:     rgba(201,168,76,0.18);
+  --border-light: rgba(15,14,23,0.08);
+  --fs-display: clamp(2.6rem, 5.5vw, 4.6rem);
+  --fs-h2:      clamp(1.7rem, 3vw, 2.4rem);
+  --fs-sm:      0.875rem;
+  --fs-xs:      0.78rem;
+  --r-sm: 6px; --r-md: 12px; --r-lg: 20px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;line-height:1.7;-webkit-font-smoothing:antialiased;}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:var(--cream);}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px;}
+img{display:block;max-width:100%;}a{text-decoration:none;color:inherit;}
+.container{max-width:1100px;margin:0 auto;padding:0 5%;}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-xs);font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--sienna);background:rgba(139,58,42,0.07);border:1px solid rgba(139,58,42,0.15);padding:.3rem .85rem;border-radius:100px;}
+.tag-gold{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-xs);font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);background:var(--gold-pale);border:1px solid var(--border);padding:.28rem .8rem;border-radius:100px;}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ─── NAVBAR ─── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:999;transition:all .35s ease;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:1.4rem 5%;transition:padding .3s;}
+#nav.scrolled .nav-inner{padding:.9rem 5%;background:rgba(15,14,23,0.93);backdrop-filter:blur(16px);border-bottom:1px solid rgba(201,168,76,0.12);}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.logo-mark{width:36px;height:36px;background:var(--gold);border-radius:var(--r-sm);display:grid;place-items:center;flex-shrink:0;}
+.logo-mark svg{width:18px;height:18px;color:var(--ink);}
+.logo-text{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--white);letter-spacing:.5px;}
+.logo-text span{color:var(--gold);}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none;}
+.nav-links a{font-size:var(--fs-sm);font-weight:500;color:rgba(255,255,255,0.75);letter-spacing:.3px;transition:color .2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:1.5px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s;}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);}
+.nav-cta{color:var(--ink)!important;background:var(--gold);padding:.45rem 1.2rem;border-radius:var(--r-sm);font-weight:600!important;font-size:var(--fs-xs)!important;letter-spacing:.5px;}
+.nav-cta::after{display:none!important;}
+.nav-cta:hover{background:var(--gold-light)!important;}
+
+/* ─── HERO ─── */
+#hero-materi{min-height:100vh;position:relative;display:flex;align-items:flex-end;overflow:hidden;}
+.hero-bg-img{
+  position:absolute;inset:0;
+  background-image:url('https://upload.wikimedia.org/wikipedia/commons/d/d7/Keraton_Kasunanan_Surakarta_Hadiningrat.jpg');
+  background-size:cover;background-position:center 30%;background-repeat:no-repeat;
+  transform:scale(1.05);transition:transform 10s ease;
+}
+#hero-materi:hover .hero-bg-img{transform:scale(1.0);}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(to top, rgba(8,6,16,0.98) 0%, rgba(8,6,16,0.75) 35%, rgba(8,6,16,0.2) 62%, rgba(8,6,16,0.5) 100%),
+    linear-gradient(100deg, rgba(8,6,16,0.7) 0%, transparent 55%);
+}
+.hero-grain{
+  position:absolute;inset:0;pointer-events:none;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:200px 200px;
+}
+.hero-glow{position:absolute;bottom:0;left:0;right:0;height:55%;background:radial-gradient(ellipse at 20% 100%, rgba(201,168,76,0.1) 0%, transparent 60%);pointer-events:none;}
+.hero-content{position:relative;z-index:3;width:100%;padding-bottom:5rem;padding-top:80px;}
+/* Hero now single column — no nav card */
+.hero-inner{display:grid;grid-template-columns:1fr;gap:2rem;align-items:flex-end;max-width:680px;}
+
+.breadcrumb{display:flex;align-items:center;gap:8px;margin-bottom:1.4rem;font-size:var(--fs-xs);color:rgba(255,255,255,0.38);}
+.breadcrumb a{color:rgba(255,255,255,0.38);transition:color .2s;}
+.breadcrumb a:hover{color:var(--gold-light);}
+.breadcrumb svg{width:10px;height:10px;}
+.hero-tag-row{display:flex;align-items:center;gap:10px;margin-bottom:1rem;flex-wrap:wrap;}
+.hero-title{font-family:'Playfair Display',serif;font-size:var(--fs-display);font-weight:900;color:var(--white);line-height:1.1;margin-bottom:1.1rem;letter-spacing:-0.5px;}
+.hero-title em{color:var(--gold);font-style:italic;}
+.hero-desc{font-size:1.02rem;color:rgba(255,255,255,0.55);max-width:540px;line-height:1.78;margin-bottom:2rem;}
+.hero-meta{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;margin-bottom:2rem;}
+.hero-meta-item{display:flex;align-items:center;gap:7px;font-size:var(--fs-xs);color:rgba(255,255,255,0.45);}
+.hero-meta-item svg{width:13px;height:13px;color:var(--gold);}
+.hero-progress-wrap{display:flex;align-items:center;gap:12px;padding:1rem 1.3rem;background:rgba(255,255,255,0.05);border:1px solid rgba(201,168,76,0.18);border-radius:var(--r-md);backdrop-filter:blur(8px);max-width:420px;}
+.hpw-info{flex:1;}
+.hpw-label{font-size:.68rem;color:rgba(255,255,255,0.38);letter-spacing:.8px;text-transform:uppercase;margin-bottom:7px;}
+.hpw-track{height:4px;background:rgba(255,255,255,0.1);border-radius:99px;overflow:hidden;}
+.hpw-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));border-radius:99px;transition:width .6s ease;width:0%;}
+.hpw-pct{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--gold);}
+.hero-scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,0.3);font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;animation:bobble 2.2s ease-in-out infinite;}
+.hero-scroll-hint svg{width:16px;height:16px;}
+@keyframes bobble{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(6px);}}
+
+/* ─── BAB MATERI SECTION ─── */
+#bab-materi {
+  padding: 5rem 0 4rem;
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+#bab-materi::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.35;
+}
+.bm-head {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+.bm-head h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  color: var(--ink);
+  margin: .6rem 0 .5rem;
+  line-height: 1.2;
+}
+.bm-head h2 em { color: var(--sienna); font-style: italic; }
+.bm-head p {
+  font-size: var(--fs-sm);
+  color: var(--mid);
+  max-width: 440px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* Grid of bab cards */
+.bm-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.4rem;
+}
+
+/* ─── BAB CARD ─── */
+.bab-card {
+  position: relative;
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.bab-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(15,14,23,0.1);
+  border-color: var(--border);
+}
+.bab-card.coming-soon {
+  cursor: default;
+  opacity: .72;
+}
+.bab-card.coming-soon:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--border-light);
+}
+
+/* Top accent bar */
+.bc-accent {
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  flex-shrink: 0;
+}
+.bc-accent-sienna { background: linear-gradient(90deg, var(--sienna), var(--sienna-light)); }
+.bc-accent-sage   { background: linear-gradient(90deg, var(--sage), #5c8a78); }
+.bc-accent-mid    { background: linear-gradient(90deg, #8a7fa0, #b3aac4); }
+
+.bc-body {
+  padding: 1.5rem 1.4rem 1.3rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+}
+
+.bc-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.bc-num {
+  font-family: 'Playfair Display', serif;
+  font-size: .7rem;
+  font-weight: 700;
+  color: var(--gold);
+  background: var(--gold-pale);
+  border: 1px solid var(--border);
+  padding: .18rem .65rem;
+  border-radius: 4px;
+  letter-spacing: 1px;
+}
+.bc-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: .65rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: .2rem .65rem;
+  border-radius: 100px;
+}
+.bc-status.available {
+  color: var(--sage);
+  background: rgba(59,82,73,0.1);
+  border: 1px solid rgba(59,82,73,0.2);
+}
+.bc-status.available::before {
+  content: '';
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--sage);
+  flex-shrink: 0;
+}
+.bc-status.soon {
+  color: var(--mid);
+  background: rgba(90,84,104,0.08);
+  border: 1px solid rgba(90,84,104,0.15);
+}
+.bc-status.soon::before {
+  content: '';
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--mid);
+  flex-shrink: 0;
+}
+
+.bc-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+  margin: 0;
+}
+.bab-card.coming-soon .bc-title { color: var(--mid); }
+
+.bc-desc {
+  font-size: .85rem;
+  color: var(--mid);
+  line-height: 1.65;
+  flex: 1;
+}
+
+/* Meta row: time + level */
+.bc-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-top: .6rem;
+  border-top: 1px solid var(--border-light);
+  flex-wrap: wrap;
+}
+.bc-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: .72rem;
+  color: var(--mid);
+}
+.bc-meta-item svg {
+  width: 12px; height: 12px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+.bc-meta-item.level-dasar svg  { color: var(--sage); }
+.bc-meta-item.level-menengah svg { color: var(--gold); }
+.bc-meta-item.level-lanjutan svg { color: var(--sienna); }
+
+/* Footer action */
+.bc-footer {
+  padding: .9rem 1.4rem 1.2rem;
+  border-top: 1px solid var(--border-light);
+}
+.bc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--gold);
+  color: var(--ink);
+  padding: .6rem 1.2rem;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: .4px;
+  border: none;
+  cursor: pointer;
+  transition: background .2s, transform .2s, box-shadow .2s;
+  box-shadow: 0 2px 14px rgba(201,168,76,0.25);
+  width: 100%;
+  justify-content: center;
+  text-decoration: none;
+}
+.bc-btn:hover {
+  background: var(--gold-light);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(201,168,76,0.35);
+}
+.bc-btn svg { width: 13px; height: 13px; }
+
+.bc-coming-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: .6rem 1.2rem;
+  border-radius: var(--r-sm);
+  background: rgba(90,84,104,0.06);
+  border: 1.5px dashed rgba(90,84,104,0.2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--mid);
+  letter-spacing: .5px;
+  width: 100%;
+  justify-content: center;
+}
+.bc-coming-badge svg { width: 13px; height: 13px; }
+
+/* ─── BAB SELECTOR ─── */
+#bab-selector{background:var(--white);border-bottom:1px solid var(--border-light);position:sticky;top:0;z-index:90;box-shadow:0 2px 20px rgba(15,14,23,0.06);}
+.bab-selector-inner{display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none;}
+.bab-selector-inner::-webkit-scrollbar{display:none;}
+.bab-tab{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:1rem 1.6rem;font-size:var(--fs-sm);font-weight:500;color:var(--mid);cursor:pointer;border-bottom:2.5px solid transparent;transition:color .2s,border-color .2s,background .2s;white-space:nowrap;}
+.bab-tab:hover{color:var(--gold);background:var(--gold-pale);}
+.bab-tab.active{color:var(--gold);border-bottom-color:var(--gold);background:var(--gold-pale);}
+.bab-tab-num{width:22px;height:22px;border-radius:4px;background:var(--cream-2);font-size:.7rem;font-weight:700;display:grid;place-items:center;transition:background .2s,color .2s;}
+.bab-tab.active .bab-tab-num{background:var(--gold);color:var(--ink);}
+
+/* ─── CONTENT LAYOUT ─── */
+#content-area{padding:4rem 0 5rem;}
+.content-layout{display:grid;grid-template-columns:1fr 260px;gap:3rem;align-items:start;}
+
+/* ─── SIDEBAR ─── */
+.sidebar{position:sticky;top:80px;}
+.sidebar-card{background:var(--white);border:1px solid var(--border-light);border-radius:var(--r-lg);overflow:hidden;}
+.sidebar-header{padding:1.1rem 1.3rem;background:linear-gradient(135deg,#1a1524 0%,#2b1a10 100%);border-bottom:1px solid rgba(201,168,76,0.15);}
+.sidebar-header h4{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--white);font-weight:600;margin-bottom:2px;}
+.sidebar-header p{font-size:.72rem;color:rgba(255,255,255,0.45);}
+.toc-list{padding:.6rem 0;}
+.toc-item{display:flex;align-items:center;gap:9px;padding:.55rem 1.3rem;font-size:.82rem;color:var(--mid);cursor:pointer;transition:color .2s,background .2s;border-left:2px solid transparent;}
+.toc-item:hover{color:var(--gold);background:var(--gold-pale);}
+.toc-item.active{color:var(--sienna);border-left-color:var(--gold);background:rgba(201,168,76,0.07);font-weight:600;}
+.toc-item-dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0;}
+.sidebar-progress{padding:.9rem 1.3rem;border-top:1px solid var(--border-light);background:var(--cream);}
+.sp-label{font-size:.72rem;color:var(--mid);margin-bottom:7px;letter-spacing:.4px;}
+.sp-track{height:4px;background:var(--cream-2);border-radius:99px;overflow:hidden;}
+.sp-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));border-radius:99px;transition:width .5s ease;width:0%;}
+
+/* ─── BAB PANELS ─── */
+.bab-panel{display:none;}.bab-panel.active{display:block;}
+.bab-header{margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border-light);}
+.bab-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:.75rem;}
+.bab-num-badge{font-family:'Playfair Display',serif;font-size:.75rem;font-weight:700;color:var(--gold);background:var(--gold-pale);border:1px solid var(--border);padding:.2rem .7rem;border-radius:4px;letter-spacing:1px;}
+.bab-title{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,3vw,2.3rem);font-weight:700;color:var(--ink);line-height:1.25;margin-bottom:.6rem;}
+.bab-title em{color:var(--sienna);font-style:italic;}
+.bab-subtitle{font-size:var(--fs-sm);color:var(--mid);max-width:560px;line-height:1.65;}
+.subbab{margin-bottom:2.8rem;scroll-margin-top:130px;}
+.subbab-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:1rem;}
+.subbab-num{flex-shrink:0;width:38px;height:38px;background:linear-gradient(135deg,var(--ink) 0%,#2b1a10 100%);border-radius:var(--r-sm);display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:.78rem;font-weight:700;color:var(--gold);margin-top:3px;border:1px solid rgba(201,168,76,0.2);}
+.subbab-title-wrap h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--ink);margin-bottom:2px;}
+.subbab-title-wrap span{font-size:.72rem;color:var(--mid);text-transform:uppercase;letter-spacing:1px;}
+.subbab-body{padding-left:52px;}
+.subbab-body p{font-size:.97rem;color:#3a3545;line-height:1.8;margin-bottom:1rem;}
+.subbab-body p:last-child{margin-bottom:0;}
+.highlight-box{margin:1.3rem 0;padding:1.1rem 1.3rem;background:linear-gradient(135deg,rgba(201,168,76,.06) 0%,rgba(139,58,42,.04) 100%);border:1px solid rgba(201,168,76,.22);border-left:3px solid var(--gold);border-radius:0 var(--r-md) var(--r-md) 0;}
+.highlight-box .hb-label{font-size:.68rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:5px;}
+.highlight-box p{font-size:.9rem!important;color:#5a4a35!important;margin-bottom:0!important;}
+
+/* ─── RINGKASAN ─── */
+#ringkasan{padding:5rem 0;background:var(--cream);}
+.ringkasan-head{text-align:center;margin-bottom:3rem;}
+.ringkasan-head h2{font-family:'Playfair Display',serif;font-size:var(--fs-h2);font-weight:700;color:var(--ink);margin-top:.6rem;line-height:1.2;}
+.ringkasan-head h2 em{color:var(--sienna);font-style:italic;}
+.ringkasan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.ringkasan-card{background:var(--white);border:1px solid var(--border-light);border-radius:var(--r-lg);padding:2rem 1.7rem;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s;}
+.ringkasan-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(15,14,23,.08);border-color:var(--border);}
+.rc-accent{position:absolute;top:0;left:0;right:0;height:3px;}
+.rca-gold{background:linear-gradient(90deg,var(--gold),var(--gold-light));}
+.rca-sienna{background:linear-gradient(90deg,var(--sienna),var(--sienna-light));}
+.rca-sage{background:linear-gradient(90deg,var(--sage),#5c8a78);}
+.rc-bab{font-size:var(--fs-xs);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem;}
+.rc-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:1rem;line-height:1.3;}
+.rc-points{list-style:none;}
+.rc-points li{display:flex;align-items:flex-start;gap:9px;font-size:.87rem;color:var(--mid);padding:.4rem 0;border-bottom:1px solid var(--border-light);line-height:1.55;}
+.rc-points li:last-child{border-bottom:none;}
+.rc-points li::before{content:'';flex-shrink:0;width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:6px;}
+
+/* ─── NAV BAB ─── */
+#nav-bab{background:var(--white);border-top:1px solid var(--border-light);padding:2.5rem 0;}
+.nav-bab-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.nav-bab-btn{display:flex;align-items:center;gap:12px;padding:1.1rem 1.6rem;border:1.5px solid var(--border-light);border-radius:var(--r-md);cursor:pointer;background:transparent;transition:border-color .2s,background .2s,transform .2s;font-family:'Outfit',sans-serif;min-width:200px;}
+.nav-bab-btn:hover{border-color:var(--gold);background:var(--gold-pale);transform:translateY(-2px);}
+.nav-bab-btn.disabled{opacity:.38;cursor:not-allowed;pointer-events:none;}
+.nav-bab-btn svg{width:18px;height:18px;color:var(--gold);flex-shrink:0;}
+.nbb-label{font-size:.7rem;color:var(--mid);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;}
+.nbb-title{font-size:.92rem;font-weight:600;color:var(--ink);}
+.nav-bab-center{display:flex;gap:.5rem;}
+.nbc-dot{width:34px;height:34px;border-radius:var(--r-sm);border:1.5px solid var(--border-light);display:grid;place-items:center;font-size:.78rem;font-weight:600;color:var(--mid);cursor:pointer;transition:all .2s;}
+.nbc-dot:hover{border-color:var(--gold);color:var(--gold);}
+.nbc-dot.active{background:var(--gold);border-color:var(--gold);color:var(--ink);}
+
+/* ─── FOOTER ─── */
+footer{background:var(--ink);color:rgba(255,255,255,.65);padding:3rem 0 2rem;border-top:1px solid rgba(201,168,76,.12);}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem;}
+.footer-copy{font-size:.8rem;color:rgba(255,255,255,.3);}
+.footer-copy span{color:var(--gold);}
+
+/* ─── AI FAB ─── */
+#ai-fab{
+  position:fixed;bottom:2rem;right:2rem;z-index:1200;
+  display:flex;align-items:center;gap:10px;
+  padding:.85rem 1.4rem;
+  background:linear-gradient(135deg,#1a1524 0%,#2b1a10 100%);
+  border:1.5px solid rgba(201,168,76,0.35);
+  border-radius:100px;cursor:pointer;
+  box-shadow:0 8px 32px rgba(15,14,23,0.35);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+  animation:fab-pulse 3s ease-in-out infinite;
+}
+#ai-fab:hover{transform:translateY(-3px) scale(1.02);border-color:var(--gold);box-shadow:0 12px 40px rgba(15,14,23,.4),0 0 0 6px rgba(201,168,76,.1);animation:none;}
+@keyframes fab-pulse{0%,100%{box-shadow:0 8px 32px rgba(15,14,23,.35),0 0 0 0 rgba(201,168,76,.25);}50%{box-shadow:0 8px 32px rgba(15,14,23,.35),0 0 0 8px rgba(201,168,76,0);}}
+.fab-icon{width:30px;height:30px;background:var(--gold);border-radius:50%;display:grid;place-items:center;flex-shrink:0;}
+.fab-icon svg{width:15px;height:15px;color:var(--ink);}
+.fab-text{font-size:.82rem;font-weight:600;color:var(--white);letter-spacing:.3px;white-space:nowrap;}
+
+/* ─── AI CHAT PANEL ─── */
+#ai-chat-panel{
+  position:fixed;bottom:5.5rem;right:2rem;z-index:1100;
+  width:360px;max-width:calc(100vw - 2rem);
+  background:#130f1e;border:1px solid rgba(201,168,76,0.22);
+  border-radius:var(--r-lg);overflow:hidden;
+  box-shadow:0 24px 60px rgba(0,0,0,0.45);
+  display:flex;flex-direction:column;
+  transform:translateY(20px) scale(0.96);opacity:0;
+  pointer-events:none;
+  transition:transform .3s ease,opacity .3s ease;
+  max-height:520px;
+}
+#ai-chat-panel.open{transform:translateY(0) scale(1);opacity:1;pointer-events:all;}
+.chat-header{display:flex;align-items:center;gap:10px;padding:.9rem 1.1rem;background:rgba(201,168,76,0.07);border-bottom:1px solid rgba(201,168,76,0.15);}
+.chat-avatar{width:34px;height:34px;border-radius:50%;background:var(--gold);display:grid;place-items:center;flex-shrink:0;}
+.chat-avatar svg{width:16px;height:16px;color:var(--ink);}
+.chat-header-info{flex:1;}
+.chat-header-info h4{font-size:.88rem;font-weight:600;color:var(--white);margin-bottom:1px;}
+.chat-header-info p{font-size:.68rem;color:rgba(255,255,255,0.4);display:flex;align-items:center;gap:5px;}
+.chat-status-dot{width:6px;height:6px;border-radius:50%;background:#4ade80;flex-shrink:0;}
+.chat-close{background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.4);transition:color .2s;padding:4px;display:grid;place-items:center;}
+.chat-close:hover{color:rgba(255,255,255,0.8);}
+.chat-close svg{width:16px;height:16px;}
+.chat-chips{display:flex;gap:6px;padding:.65rem .9rem;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid rgba(255,255,255,0.05);}
+.chat-chips::-webkit-scrollbar{display:none;}
+.chip{flex:0 0 auto;font-size:.72rem;padding:.3rem .75rem;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);border-radius:100px;color:rgba(255,255,255,0.7);cursor:pointer;transition:background .2s,color .2s;white-space:nowrap;}
+.chip:hover{background:rgba(201,168,76,0.2);color:var(--gold-light);}
+.chat-messages{flex:1;overflow-y:auto;padding:.8rem .9rem;display:flex;flex-direction:column;gap:.75rem;scrollbar-width:thin;scrollbar-color:rgba(201,168,76,.2) transparent;}
+.msg{display:flex;align-items:flex-start;gap:8px;}
+.msg.user{flex-direction:row-reverse;}
+.msg-avatar{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.68rem;font-weight:700;flex-shrink:0;}
+.msg.ai .msg-avatar{background:var(--gold);color:var(--ink);}
+.msg.user .msg-avatar{background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.6);}
+.msg-bubble{padding:.55rem .85rem;border-radius:var(--r-md);font-size:.83rem;line-height:1.6;max-width:82%;}
+.msg.ai .msg-bubble{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.82);border-radius:2px 12px 12px 12px;}
+.msg.user .msg-bubble{background:rgba(201,168,76,0.15);color:rgba(255,255,255,0.9);border-radius:12px 2px 12px 12px;}
+.typing-indicator{display:flex;align-items:center;gap:4px;padding:.55rem .85rem;background:rgba(255,255,255,0.06);border-radius:2px 12px 12px 12px;}
+.typing-dot{width:6px;height:6px;border-radius:50%;background:rgba(201,168,76,0.6);animation:typing-bounce 1.2s infinite;}
+.typing-dot:nth-child(2){animation-delay:.2s;}
+.typing-dot:nth-child(3){animation-delay:.4s;}
+@keyframes typing-bounce{0%,80%,100%{transform:translateY(0);}40%{transform:translateY(-5px);}}
+.chat-input-area{display:flex;align-items:flex-end;gap:8px;padding:.65rem .9rem;border-top:1px solid rgba(255,255,255,0.07);background:rgba(0,0,0,0.2);}
+.chat-input-area textarea{flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:var(--r-sm);padding:.5rem .75rem;font-family:'Outfit',sans-serif;font-size:.83rem;color:var(--white);resize:none;outline:none;line-height:1.5;transition:border-color .2s;max-height:100px;}
+.chat-input-area textarea::placeholder{color:rgba(255,255,255,0.28);}
+.chat-input-area textarea:focus{border-color:rgba(201,168,76,0.4);}
+#chat-send{flex-shrink:0;width:34px;height:34px;background:var(--gold);border:none;border-radius:var(--r-sm);display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .15s;}
+#chat-send:hover{background:var(--gold-light);transform:scale(1.05);}
+#chat-send:disabled{opacity:.45;cursor:not-allowed;}
+#chat-send svg{width:14px;height:14px;color:var(--ink);}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .bm-grid{grid-template-columns:repeat(2,1fr);}
+  .content-layout{grid-template-columns:1fr;}
+  .sidebar{display:none;}
+  .ringkasan-grid{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .bm-grid{grid-template-columns:1fr;}
+  .nav-bab-btn{min-width:unset;padding:.85rem 1rem;}
+  .nbb-title{font-size:.82rem;}
+  #ai-fab .fab-text{display:none;}
+  #ai-chat-panel{right:1rem;bottom:5rem;width:calc(100vw - 2rem);}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ─────────────────────────────────────────────── -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-mark">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg>
+      </div>
+      <span class="logo-text">Keraton<span>ify</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="#bab-materi" class="active">Materi</a></li>
+      <li><a href="#ringkasan">Ringkasan</a></li>
+      <li><a href="#" class="nav-cta">Mulai Belajar</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── HERO ───────────────────────────────────────────────── -->
+<section id="hero-materi">
+  <div class="hero-bg-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-content">
+    <div class="container">
+      <div class="hero-inner">
+        <div>
+          <div class="breadcrumb reveal">
+            <a href="index.html">Beranda</a>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            <span>Materi</span>
+          </div>
+          <div class="hero-tag-row reveal">
+            <span class="tag-gold">
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              Materi Sejarah
+            </span>
+           
+          </div>
+          <h1 class="hero-title reveal">Sejarah<br><em>Keraton Surakarta</em></h1>
+          <p class="hero-desc reveal">Dari kondisi geografis, perjalanan sejarah, hingga warisan budaya yang masih hidup hari ini — pelajari semuanya dalam tiga bab yang runtut.</p>
+          <div class="hero-meta reveal">
+            
+          </div>
+          <div class="hero-progress-wrap reveal">
+            <div class="hpw-info">
+              <div class="hpw-label">Progress Belajar</div>
+              <div class="hpw-track"><div class="hpw-fill" id="heroProgress"></div></div>
+            </div>
+            <div class="hpw-pct" id="heroPct">0%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    Gulir ke bawah
+  </div>
+</section>
+
+<!-- ── BAB MATERI SECTION ─────────────────────────────────── -->
+<section id="bab-materi">
+  <div class="container">
+    <div class="bm-head reveal">
+     
+      <h2>Pelajari Sejarah<br><em>Secara Bertahap</em></h2>
+      <p>Setiap bab dirancang runtut dari fondasi hingga warisan budaya. Pilih babmu dan mulailah perjalanan belajar.</p>
+    </div>
+
+    <div class="bm-grid">
+
+      <!-- BAB 1 -->
+      <div class="bab-card reveal" onclick="document.getElementById('bab-selector').scrollIntoView({behavior:'smooth'});switchBab(1);">
+        <div class="bc-accent"></div>
+        <div class="bc-body">
+          <div class="bc-eyebrow">
+            <span class="bc-num">BAB I</span>
+            
+          </div>
+          <h3 class="bc-title">Gambaran Umum & Geografis</h3>
+          <p class="bc-desc">Pelajari letak, tata ruang, dan fungsi dasar Keraton Surakarta sebagai pusat peradaban Jawa.</p>
+          <div class="bc-meta">
+            <div class="bc-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              5 menit membaca
+            </div>
+            <div class="bc-meta-item level-dasar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              Level: Dasar
+            </div>
+          </div>
+        </div>
+        <div class="bc-footer">
+          <span class="bc-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            Pelajari Sekarang
+          </span>
+        </div>
+      </div>
+
+      <!-- BAB 2 -->
+      <div class="bab-card reveal" onclick="document.getElementById('bab-selector').scrollIntoView({behavior:'smooth'});switchBab(2);">
+        <div class="bc-accent bc-accent-sienna"></div>
+        <div class="bc-body">
+          <div class="bc-eyebrow">
+            <span class="bc-num">BAB II</span>
+           
+          </div>
+          <h3 class="bc-title">Sejarah Berdiri & Perkembangan</h3>
+          <p class="bc-desc">Telusuri perjalanan dari Majapahit, Geger Pecinan, hingga lahirnya Keraton Surakarta 1745.</p>
+          <div class="bc-meta">
+            <div class="bc-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              10 menit membaca
+            </div>
+            <div class="bc-meta-item level-menengah">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              Level: Menengah
+            </div>
+          </div>
+        </div>
+        <div class="bc-footer">
+          <span class="bc-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            Pelajari Sekarang
+          </span>
+        </div>
+      </div>
+
+      <!-- BAB 3 -->
+      <div class="bab-card reveal" onclick="document.getElementById('bab-selector').scrollIntoView({behavior:'smooth'});switchBab(3);">
+        <div class="bc-accent bc-accent-sage"></div>
+        <div class="bc-body">
+          <div class="bc-eyebrow">
+            <span class="bc-num">BAB III</span>
+           
+          </div>
+          <h3 class="bc-title">Warisan Budaya & Masa Kini</h3>
+          <p class="bc-desc">Dari pusaka kerajaan, upacara adat, hingga filosofi hidup Jawa yang terus dilestarikan.</p>
+          <div class="bc-meta">
+            <div class="bc-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              8 menit membaca
+            </div>
+            <div class="bc-meta-item level-menengah">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              Level: Menengah
+            </div>
+          </div>
+        </div>
+        <div class="bc-footer">
+          <span class="bc-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            Pelajari Sekarang
+          </span>
+        </div>
+      </div>
+
+      <!-- BAB 4 — Coming Soon -->
+      <div class="bab-card coming-soon reveal">
+        <div class="bc-accent bc-accent-mid"></div>
+        <div class="bc-body">
+          <div class="bc-eyebrow">
+            <span class="bc-num">BAB IV</span>
+           
+          </div>
+          <h3 class="bc-title">Era Pakubuwono & Kejayaan</h3>
+          <p class="bc-desc">Kisah para raja dari Pakubuwono I hingga X dan masa-masa kejayaan serta tantangan kerajaan.</p>
+          <div class="bc-meta">
+            <div class="bc-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              ~12 menit
+            </div>
+            <div class="bc-meta-item level-lanjutan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              Level: Lanjutan
+            </div>
+          </div>
+        </div>
+        <div class="bc-footer">
+          <div class="bc-coming-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Coming Soon
+          </div>
+        </div>
+      </div>
+
+      
+
+    </div>
+  </div>
+</section>
+
+<!-- ── BAB SELECTOR ───────────────────────────────────────── -->
+<div id="bab-selector">
+  <div class="container">
+    <div class="bab-selector-inner">
+      <div class="bab-tab active" data-bab="1" onclick="switchBab(1)"><div class="bab-tab-num">I</div>Gambaran Umum & Geografis</div>
+      <div class="bab-tab" data-bab="2" onclick="switchBab(2)"><div class="bab-tab-num">II</div>Sejarah & Perkembangan</div>
+      <div class="bab-tab" data-bab="3" onclick="switchBab(3)"><div class="bab-tab-num">III</div>Warisan Budaya & Masa Kini</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CONTENT AREA ───────────────────────────────────────── -->
+<section id="content-area">
+  <div class="container">
+    <div class="content-layout">
+
+      <!-- MAIN -->
+      <main>
+
+        <!-- BAB I -->
+        <div class="bab-panel active" id="bab-1">
+          <div class="bab-header reveal">
+            <div class="bab-eyebrow"><span class="bab-num-badge">BAB I</span></div>
+            <h2 class="bab-title">Kondisi Geografis<br><em>Keraton Surakarta</em></h2>
+            <p class="bab-subtitle">Pahami letak, tata ruang, dan fungsi dasar Keraton Surakarta sebagai pusat peradaban Jawa yang sarat makna.</p>
+          </div>
+
+          <div class="subbab reveal" id="s1-1">
+            <div class="subbab-header"><div class="subbab-num">1.1</div><div class="subbab-title-wrap"><h3>Apa Itu Keraton Surakarta?</h3><span>Pengertian & Identitas</span></div></div>
+            <div class="subbab-body">
+              <p>Keraton Surakarta Hadiningrat adalah istana resmi Kasunanan Surakarta — salah satu pewaris utama tradisi politik dan kebudayaan Mataram Islam di Jawa. Bukan sekadar tempat tinggal raja, keraton ini berfungsi sebagai pusat budaya, adat, spiritual, dan tata upacara tradisional Jawa.</p>
+              <div class="highlight-box"><div class="hb-label">✦ Poin Penting</div><p>Keraton Surakarta adalah simbol identitas budaya Kota Solo sekaligus warisan sejarah nasional yang menggabungkan kekuasaan, agama, seni, sastra, etika, dan filosofi hidup Jawa.</p></div>
+              <p>Hingga hari ini, keraton diakui sebagai salah satu pusat pelestarian budaya Jawa yang paling berpengaruh di Indonesia.</p>
+            </div>
+          </div>
+
+          <div class="subbab reveal" id="s1-2">
+            <div class="subbab-header"><div class="subbab-num">1.2</div><div class="subbab-title-wrap"><h3>Di Mana Lokasinya?</h3><span>Letak Geografis</span></div></div>
+            <div class="subbab-body">
+              <p>Keraton Surakarta berada di <strong>Baluwarti, Kecamatan Pasar Kliwon</strong>, Kota Surakarta, Jawa Tengah. Letaknya di dataran rendah yang terhubung erat dengan Sungai Bengawan Solo — jalur penting perdagangan dan transportasi.</p>
+              <div class="highlight-box"><div class="hb-label">✦ Fakta Lokasi</div><p>Pemilihan lokasi menggabungkan pertimbangan strategis dan kosmologis Jawa — keselarasan antara ruang, alam, arah mata angin, dan nilai spiritual.</p></div>
+            </div>
+          </div>
+
+          <div class="subbab reveal" id="s1-3">
+            <div class="subbab-header"><div class="subbab-num">1.3</div><div class="subbab-title-wrap"><h3>Kondisi Alam & Lingkungan</h3><span>Ketinggian & Iklim</span></div></div>
+            <div class="subbab-body">
+              <p>Wilayah Surakarta berada di ketinggian sekitar <strong>92 meter di atas permukaan laut</strong>, dengan suhu <strong>22°C–32°C</strong>. Saat pertama dipilih, Desa Sala masih berupa rawa — bukti bahwa keyakinan spiritual lebih menentukan dibanding kemudahan teknis.</p>
+              <div class="highlight-box"><div class="hb-label">✦ Filosofi Jawa</div><p>Dalam budaya Jawa, pertimbangan alam dan pertimbangan batin memiliki bobot yang setara dalam menentukan pusat kekuasaan.</p></div>
+            </div>
+          </div>
+
+          <div class="subbab reveal" id="s1-4">
+            <div class="subbab-header"><div class="subbab-num">1.4</div><div class="subbab-title-wrap"><h3>Tata Ruang Kompleks Keraton</h3><span>Struktur & Simbolisme</span></div></div>
+            <div class="subbab-body">
+              <p>Tata ruang Keraton Surakarta disusun berdasarkan arsitektur tradisional Jawa yang sarat makna simbolik, dikelilingi tembok tinggi pemisah ruang publik dari ruang sakral.</p>
+              <div class="highlight-box"><div class="hb-label">✦ Struktur Utama</div><p><strong>Alun-alun Lor</strong> · <strong>Alun-alun Kidul</strong> · <strong>Masjid Agung Surakarta</strong> · <strong>Kedhaton</strong> (inti istana) · <strong>Kori Gladag & Kori Gadhing</strong> (gerbang utama) · <strong>Kawasan Baluwarti</strong>.</p></div>
+            </div>
+          </div>
+
+          <div class="subbab reveal" id="s1-5">
+            <div class="subbab-header"><div class="subbab-num">1.5</div><div class="subbab-title-wrap"><h3>Fungsi Keraton Dulu & Kini</h3><span>Transformasi Peran</span></div></div>
+            <div class="subbab-body">
+              <p>Pada masa kerajaan, keraton berfungsi sebagai pusat pemerintahan, politik, dan administrasi. Masuknya kekuasaan kolonial Belanda membatasi fungsi politiknya, namun justru menguatkan peran budayanya.</p>
+              <div class="highlight-box"><div class="hb-label">✦ Transformasi Fungsi</div><p>Dari pusat kekuasaan tradisional → <strong>pusat warisan budaya</strong>: menjaga tradisi, adat, kesenian, bahasa, busana, dan pusaka kerajaan untuk generasi mendatang.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BAB II -->
+        <div class="bab-panel" id="bab-2">
+          <div class="bab-header reveal">
+            <div class="bab-eyebrow"><span class="bab-num-badge">BAB II</span></div>
+            <h2 class="bab-title">Sejarah Berdiri &<br><em>Perkembangan Keraton</em></h2>
+            <p class="bab-subtitle">Telusuri perjalanan dari Majapahit hingga lahirnya Keraton Surakarta dan perjanjian yang membentuk wajah Jawa modern.</p>
+          </div>
+
+          <div class="subbab reveal" id="s2-1">
+            <div class="subbab-header"><div class="subbab-num">2.1</div><div class="subbab-title-wrap"><h3>Akar Sejarah Jawa</h3><span>Majapahit → Demak → Pajang → Mataram</span></div></div>
+            <div class="subbab-body">
+              <p>Keraton Surakarta merupakan hasil perjalanan panjang kerajaan-kerajaan besar Jawa. Akarnya berakar pada <strong>Majapahit</strong>, berlanjut ke <strong>Demak → Pajang → Mataram Islam</strong> yang secara langsung melahirkan Kasunanan Surakarta.</p>
+              <div class="highlight-box"><div class="hb-label">✦ Rantai Sejarah</div><p>Surakarta menggabungkan warisan budaya klasik, legitimasi Islam Jawa, dan struktur dinasti Mataram dalam satu mata rantai peradaban.</p></div>
+            </div>
+          </div>
+
+          <div class="subbab reveal" id="s2-2">
+            <div class="subbab-header"><div class="subbab-num">2.2</div><div class="subbab-title-wrap"><h3>Mengapa Harus Pindah?</h3><span>Latar Belakang Perpindahan</span></div></div>
+            <div class="subbab-body">
+              <p>Pusat pemerintahan Mataram sebelumnya di <strong>Kartasura</strong> hancur akibat konflik besar. Dalam pandangan Jawa, keraton yang diduduki musuh dianggap kehilangan <em>wahyu kekuasaan</em>.</p>
+              <div class="highlight-box"><div class="hb-label">✦ Lebih dari Sekadar Pindah</div><p>Perpindahan ke Surakarta adalah tindakan politik, budaya, dan spiritual sekaligus — memulihkan martabat dan legitimasi dinasti Mataram.</p></div>
+            </div>
+          </div>
+
+          <div class="subbab reveal" id="s2-3">
+            <div class="subbab-header"><div class="subbab-num">2.3</div><div class="subbab-title-wrap"><h3>Geger Pecinan (1742–1743)</h3><span>Konflik yang Mengubah Sejarah</span></div></div>
+            <div class="subbab-body">
+              <p><strong>Geger Pecinan</strong> adalah pemberontakan yang melibatkan kelompok Tionghoa dan gerakan anti-VOC. Keraton Kartasura jatuh dan rusak parah, mengguncang wibawa kerajaan secara mendalam.</p>
+              <div class="highlight-box"><div class="hb-label">✦ Dampak Langsung</div><p>Peristiwa ini mendorong Pakubuwono II mengambil keputusan bersejarah: memindahkan pusat kerajaan ke Desa Sala yang kelak menjadi Keraton Surakarta Hadiningrat.</p></div>
+            </div>
+          </div>
+
+          <div class="subbab reveal" id="s2-4">
+            <div class="subbab-header"><div class="subbab-num">2.4</div><div class="subbab-title-wrap"><h3>Mengapa Desa Sala Dipilih?</h3><span>Pemilihan Lokasi Baru</span></div></div>
+            <div class="subbab-body">
+              <p>Dari beberapa kandidat, <strong>Desa Sala</strong> terpilih meski masih berupa rawa. Desa ini diyakini memiliki pertanda kejayaan dan potensi menjadi pusat kekuasaan yang aman dan makmur.</p>
+              <div class="highlight-box"><div class="hb-label">✦ Keputusan Spiritual & Praktis</div><p>Desa Sala dipilih bukan karena mudah dibangun, melainkan karena diyakini membawa keberkahan. Kini kita mengenalnya sebagai <strong>Kota Solo</strong>.</p></div>
+            </div>
+          </div>
+
+          <div class="subbab reveal" id="s2-5">
+            <div class="subbab-header"><div class="subbab-num">2.5</div><div class="subbab-title-wrap"><h3>Lahirnya Keraton Baru</h3><span>17 Februari 1745</span></div></div>
+            <div class="subbab-body">
+              <p>Pembangunan keraton menghadapi tantangan besar: tanah rawa yang sulit dikeringkan. Prosesnya diiringi laku spiritual dan tirakat khas budaya Jawa.</p>
+              <div class="highlight-box"><div class="hb-label">✦ Tanggal Bersejarah</div><p><strong>17 Februari 1745</strong> — hari boyong kedhaton resmi — adalah tonggak berdirinya Keraton Surakarta Hadiningrat yang diakui hingga saat ini.</p></div>
+            </div>
+          </div>
+
+          <div class="subbab reveal" id="s2-6">
+            <div class="subbab-header"><div class="subbab-num">2.6</div><div class="subbab-title-wrap"><h3>Perjanjian Giyanti (1755)</h3><span>Mataram Terpecah Dua</span></div></div>
+            <div class="subbab-body">
+              <p>Konflik internal dan campur tangan VOC berujung pada <strong>Perjanjian Giyanti 1755</strong> yang membagi Mataram menjadi dua kerajaan besar.</p>
+              <div class="highlight-box"><div class="hb-label">✦ Hasil Perjanjian</div><p><strong>Kasunanan Surakarta</strong> (Pakubuwono III) · <strong>Kesultanan Yogyakarta</strong> (Sultan Hamengkubuwono I). Surakarta resmi menjadi pewaris sah Dinasti Mataram Islam.</p></div>
+            </div>
+          </div>
+
+          <div class="subbab reveal" id="s2-7">
+            <div class="subbab-header"><div class="subbab-num">2.7</div><div class="subbab-title-wrap"><h3>Perjanjian Salatiga (1757)</h3><span>Lahirnya Mangkunegaran</span></div></div>
+            <div class="subbab-body">
+              <p>Raden Mas Said mendapatkan pengakuan melalui <strong>Perjanjian Salatiga 1757</strong> sebagai <strong>Mangkunegara I</strong> dengan wilayah sendiri di Surakarta.</p>
+              <div class="highlight-box"><div class="hb-label">✦ Dua Pusat Budaya Satu Kota</div><p>Surakarta menjadi satu-satunya kota di Jawa dengan dua pusat kekuasaan tradisional: <strong>Kasunanan Surakarta</strong> dan <strong>Kadipaten Mangkunegaran</strong>.</p></div>
+            </div>
+          </div>
+
+          <div class="subbab reveal" id="s2-8">
+            <div class="subbab-header"><div class="subbab-num">2.8</div><div class="subbab-title-wrap"><h3>Era Para Pakubuwono</h3><span>Dinasti & Masa Kejayaan</span></div></div>
+            <div class="subbab-body">
+              <p><strong>PB II</strong> mendirikan keraton, <strong>PB III</strong> mengukuhkan legitimasinya, <strong>PB VI</strong> dikenal patriotik, <strong>PB IX</strong> membawa kemajuan fisik dan ekonomi.</p>
+              <div class="highlight-box"><div class="hb-label">✦ Masa Kejayaan Modern</div><p><strong>Pakubuwono X</strong> (1893–1939) memperkuat wibawa keraton, mendukung pendidikan, memperluas pengaruh budaya — menjadikan Surakarta sebagai pusat budaya Jawa yang disegani.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BAB III -->
+        <div class="bab-panel" id="bab-3">
+          <div class="bab-header reveal">
+            <div class="bab-eyebrow"><span class="bab-num-badge">BAB III</span></div>
+            <h2 class="bab-title">Warisan Budaya &<br><em>Peran di Masa Kini</em></h2>
+            <p class="bab-subtitle">Dari pusaka kerajaan, upacara adat, hingga filosofi hidup Jawa — keraton adalah ruang hidup peradaban yang nyata.</p>
+          </div>
+
+          <div class="subbab reveal" id="s3-1">
+            <div class="subbab-header"><div class="subbab-num">3.1</div><div class="subbab-title-wrap"><h3>Peninggalan Arsitektur</h3><span>Bangunan & Ruang Bersejarah</span></div></div>
+            <div class="subbab-body">
+              <p>Bangunan-bangunan seperti <strong>pagelaran, pendapa, bangsal upacara, alun-alun, dan gerbang utama</strong> disusun berdasarkan filosofi Jawa — tak hanya berfungsi praktis, tetapi melambangkan struktur sosial dan spiritual kerajaan.</p>
+              <div class="highlight-box"><div class="hb-label">✦ Lanskap Sejarah Hidup</div><p>Kawasan Masjid Agung, alun-alun, dan Baluwarti menjadikan keraton sebagai ruang hidup sejarah yang bisa kita pelajari dan rasakan hari ini.</p></div>
+            </div>
+          </div>
+
+          <div class="subbab reveal" id="s3-2">
+            <div class="subbab-header"><div class="subbab-num">3.2</div><div class="subbab-title-wrap"><h3>Pusaka Keraton</h3><span>Simbol Kewibawaan & Legitimasi</span></div></div>
+            <div class="subbab-body">
+              <p>Pusaka keraton adalah simbol kewibawaan, legitimasi, dan nilai spiritual kerajaan yang diwariskan turun-temurun.</p>
+              <div class="highlight-box"><div class="hb-label">✦ Koleksi Pusaka Utama</div><p><strong>Keris</strong> — kehormatan & ketajaman batin · <strong>Tombak</strong> — kekuatan pertahanan · <strong>Gamelan</strong> — harmoni & keteraturan · <strong>Kereta Kencana</strong> — kebesaran istana · <strong>Perlengkapan Upacara</strong> — penghubung dunia spiritual.</p></div>
+            </div>
+          </div>
+
+          <div class="subbab reveal" id="s3-3">
+            <div class="subbab-header"><div class="subbab-num">3.3</div><div class="subbab-title-wrap"><h3>Adat Istiadat & Upacara</h3><span>Tradisi yang Terus Hidup</span></div></div>
+            <div class="subbab-body">
+              <p>Keraton Surakarta menjadi pusat pelestarian upacara adat yang kaya. Setiap prosesi diatur dengan tata urutan rapi yang mencerminkan keselarasan, penghormatan leluhur, dan kedisiplinan.</p>
+              <div class="highlight-box"><div class="hb-label">✦ Kalender Budaya Keraton</div><p><strong>Sekaten</strong> — peringatan Maulid Nabi · <strong>Grebeg</strong> — prosesi hari besar Islam · <strong>Malam Selikuran</strong> — malam ke-21 Ramadan · <strong>Tingalan Jumenengan</strong> — peringatan kenaikan takhta · <strong>Kirab Pusaka</strong> — 1 Suro.</p></div>
+            </div>
+          </div>
+
+          <div class="subbab reveal" id="s3-4">
+            <div class="subbab-header"><div class="subbab-num">3.4</div><div class="subbab-title-wrap"><h3>Tata Krama & Abdi Dalem</h3><span>Penjaga Tradisi yang Hidup</span></div></div>
+            <div class="subbab-body">
+              <p>Kehidupan keraton diatur oleh tata krama yang sangat ketat — cara berbicara, berjalan, duduk, dan penggunaan bahasa Jawa tingkat halus mencerminkan sistem etika yang dijaga dengan seksama.</p>
+              <div class="highlight-box"><div class="hb-label">✦ Peran Abdi Dalem</div><p>Abdi dalem adalah penghubung antara masa lalu dan masa kini — mereka menjaga pusaka, merawat upacara, dan memastikan tradisi keraton terus berlangsung hingga generasi mendatang.</p></div>
+            </div>
+          </div>
+
+          <div class="subbab reveal" id="s3-5">
+            <div class="subbab-header"><div class="subbab-num">3.5</div><div class="subbab-title-wrap"><h3>Filosofi Hidup Jawa</h3><span>Nilai-nilai Adiluhung</span></div></div>
+            <div class="subbab-body">
+              <p>Setiap unsur keraton mengandung ajaran: tata ruang tentang perjalanan batin, upacara tentang disiplin, pusaka tentang tanggung jawab, dan bahasa tentang etika sosial.</p>
+              <div class="highlight-box"><div class="hb-label">✦ Inti Filosofi</div><p>Keraton adalah tempat pembelajaran nilai-nilai luhur: keseimbangan manusia dengan Tuhan, sesama, dan alam — yang membentuk karakter masyarakat Jawa.</p></div>
+            </div>
+          </div>
+
+          <div class="subbab reveal" id="s3-6">
+            <div class="subbab-header"><div class="subbab-num">3.6</div><div class="subbab-title-wrap"><h3>Keraton di Masa Kini</h3><span>Relevansi & Warisan Bangsa</span></div></div>
+            <div class="subbab-body">
+              <p>Keraton Surakarta kini menjadi pusat pelestarian seni, sastra, musik tradisional, busana adat, dan tujuan wisata budaya yang memperkuat identitas Kota Solo.</p>
+              <div class="highlight-box"><div class="hb-label">✦ Warisan untuk Semua</div><p>Dalam konteks nasional, Keraton Surakarta adalah bukti nyata kekayaan peradaban Nusantara yang bertahan di tengah modernisasi — menjaga memori sejarah untuk generasi mendatang.</p></div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-header">
+            <h4 id="sidebar-bab-label">BAB I — 5 Sub-Bab</h4>
+            <p>Daftar isi</p>
+          </div>
+          <div class="toc-list" id="toc-list"></div>
+          <div class="sidebar-progress">
+            <div class="sp-label">Progress bab ini</div>
+            <div class="sp-track"><div class="sp-fill" id="sp-fill"></div></div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ── NAVIGASI BAB ────────────────────────────────────────── -->
+<section id="nav-bab">
+  <div class="container">
+    <div class="nav-bab-inner">
+      <button class="nav-bab-btn disabled" id="prevBtn" onclick="navBab('prev')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <div><div class="nbb-label">Sebelumnya</div><div class="nbb-title" id="prevTitle">—</div></div>
+      </button>
+      <div class="nav-bab-center">
+        <div class="nbc-dot active" data-bab="1" onclick="switchBab(1)">I</div>
+        <div class="nbc-dot" data-bab="2" onclick="switchBab(2)">II</div>
+        <div class="nbc-dot" data-bab="3" onclick="switchBab(3)">III</div>
+      </div>
+      <button class="nav-bab-btn" id="nextBtn" onclick="navBab('next')" style="flex-direction:row-reverse;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        <div style="text-align:right"><div class="nbb-label">Berikutnya</div><div class="nbb-title" id="nextTitle">Sejarah & Perkembangan</div></div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-mark">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg>
+        </div>
+        <span class="logo-text">Keraton<span>ify</span></span>
+      </a>
+      <p class="footer-copy">© 2025 <span>Keratonify</span>.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ── AI FAB ──────────────────────────────────────────────── -->
+<button id="ai-fab" onclick="toggleChat()" aria-label="Tanya AI Keraton">
+  <div class="fab-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </div>
+  <span class="fab-text">Tanya AI Keraton</span>
+</button>
+
+<!-- ── AI CHAT PANEL ───────────────────────────────────────── -->
+<div id="ai-chat-panel" role="dialog" aria-label="AI Panduan Keraton">
+  <div class="chat-header">
+    <div class="chat-avatar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg>
+    </div>
+    <div class="chat-header-info">
+      <h4>AI Panduan Keraton</h4>
+      <p><span class="chat-status-dot"></span>Online · Siap menjawab pertanyaanmu</p>
+    </div>
+    <button class="chat-close" onclick="toggleChat()" aria-label="Tutup">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="chat-chips">
+    <div class="chip" onclick="sendChip(this)">Apa itu Keraton?</div>
+    <div class="chip" onclick="sendChip(this)">Kapan keraton berdiri?</div>
+    <div class="chip" onclick="sendChip(this)">Geger Pecinan itu apa?</div>
+    <div class="chip" onclick="sendChip(this)">Perjanjian Giyanti</div>
+    <div class="chip" onclick="sendChip(this)">Upacara Sekaten</div>
+    <div class="chip" onclick="sendChip(this)">Siapa Pakubuwono X?</div>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg ai">
+      <div class="msg-avatar">K</div>
+      <div class="msg-bubble">Halo! 👋 Saya AI Panduan Keraton Surakarta. Tanya apa saja seputar materi — sejarah, budaya, upacara, tokoh, atau fakta unik keraton. Mau mulai dari mana?</div>
+    </div>
+  </div>
+  <div class="chat-input-area">
+    <textarea id="chat-input" rows="1" placeholder="Tulis pertanyaanmu..." onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+    <button id="chat-send" onclick="sendMessage()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+/* ─── BAB Data ─── */
+const babData = {
+  1:{label:'BAB I — 5 Sub-Bab',title:'Gambaran Umum & Geografis',subbabs:[{id:'s1-1',label:'1.1 — Pengertian Keraton'},{id:'s1-2',label:'1.2 — Letak Geografis'},{id:'s1-3',label:'1.3 — Kondisi Alam'},{id:'s1-4',label:'1.4 — Tata Ruang Kompleks'},{id:'s1-5',label:'1.5 — Fungsi Dulu & Kini'}]},
+  2:{label:'BAB II — 8 Sub-Bab',title:'Sejarah & Perkembangan',subbabs:[{id:'s2-1',label:'2.1 — Akar Sejarah Jawa'},{id:'s2-2',label:'2.2 — Latar Belakang Pindah'},{id:'s2-3',label:'2.3 — Geger Pecinan'},{id:'s2-4',label:'2.4 — Pemilihan Desa Sala'},{id:'s2-5',label:'2.5 — Lahirnya Keraton Baru'},{id:'s2-6',label:'2.6 — Perjanjian Giyanti'},{id:'s2-7',label:'2.7 — Perjanjian Salatiga'},{id:'s2-8',label:'2.8 — Era Pakubuwono'}]},
+  3:{label:'BAB III — 6 Sub-Bab',title:'Warisan Budaya & Masa Kini',subbabs:[{id:'s3-1',label:'3.1 — Peninggalan Arsitektur'},{id:'s3-2',label:'3.2 — Pusaka Keraton'},{id:'s3-3',label:'3.3 — Adat & Upacara'},{id:'s3-4',label:'3.4 — Tata Krama & Abdi Dalem'},{id:'s3-5',label:'3.5 — Filosofi Hidup Jawa'},{id:'s3-6',label:'3.6 — Keraton Masa Kini'}]}
+};
+let currentBab=1, readSections=new Set(), isWaiting=false, chatOpen=false, chatHistory=[];
+
+function renderToc(bab){
+  const d=babData[bab];
+  document.getElementById('sidebar-bab-label').textContent=d.label;
+  document.getElementById('toc-list').innerHTML=d.subbabs.map(s=>`<div class="toc-item" id="toc-${s.id}" onclick="scrollToSubbab('${s.id}')"><span class="toc-item-dot"></span>${s.label}</div>`).join('');
+}
+function switchBab(bab){
+  document.querySelectorAll('.bab-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('bab-'+bab).classList.add('active');
+  document.querySelectorAll('.bab-tab').forEach(t=>t.classList.toggle('active',parseInt(t.dataset.bab)===bab));
+  document.querySelectorAll('.nbc-dot').forEach(d=>d.classList.toggle('active',parseInt(d.dataset.bab)===bab));
+  updateNavLabels(bab); renderToc(bab); updateProgress(); currentBab=bab; triggerReveal();
+  document.getElementById('content-area').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function updateNavLabels(bab){
+  document.getElementById('prevBtn').classList.toggle('disabled',bab<=1);
+  document.getElementById('prevTitle').textContent=bab>1?babData[bab-1].title:'—';
+  document.getElementById('nextBtn').classList.toggle('disabled',bab>=3);
+  document.getElementById('nextTitle').textContent=bab<3?babData[bab+1].title:'—';
+}
+function navBab(dir){if(dir==='prev'&&currentBab>1)switchBab(currentBab-1);if(dir==='next'&&currentBab<3)switchBab(currentBab+1);}
+function scrollToSubbab(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});}
+function updateProgress(){
+  const total=Object.values(babData).reduce((a,b)=>a+b.subbabs.length,0);
+  const pct=Math.round((readSections.size/total)*100);
+  document.getElementById('heroProgress').style.width=pct+'%';
+  document.getElementById('heroPct').textContent=pct+'%';
+  const subs=babData[currentBab].subbabs.map(s=>s.id);
+  document.getElementById('sp-fill').style.width=Math.round((subs.filter(id=>readSections.has(id)).length/subs.length)*100)+'%';
+}
+function setupScrollObserver(){
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        readSections.add(e.target.id); updateProgress();
+        document.querySelectorAll('.toc-item').forEach(t=>t.classList.toggle('active',t.id==='toc-'+e.target.id));
+      }
+    });
+  },{threshold:.4,rootMargin:'-100px 0px -40% 0px'});
+  document.querySelectorAll('.subbab').forEach(el=>io.observe(el));
+}
+function triggerReveal(){
+  const els=document.querySelectorAll('.bab-panel.active .reveal');
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*70);io.unobserve(e.target);}});
+  },{threshold:.08});
+  els.forEach(el=>{el.classList.remove('visible');io.observe(el);});
+}
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>60),{passive:true});
+
+document.addEventListener('DOMContentLoaded',()=>{
+  renderToc(1); updateNavLabels(1); setupScrollObserver();
+  document.querySelectorAll('#hero-materi .reveal').forEach((el,i)=>setTimeout(()=>el.classList.add('visible'),150+i*120));
+  const gio=new IntersectionObserver((entries)=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*80);gio.unobserve(e.target);}});},{threshold:.1});
+  document.querySelectorAll('.reveal:not(#hero-materi .reveal)').forEach(el=>gio.observe(el));
+  setTimeout(triggerReveal,200);
+});
+
+/* ─── AI CHAT ─── */
+const SYSTEM=`Kamu adalah AI Panduan Keraton Surakarta Hadiningrat untuk platform edukasi bernama Keratonify. Tugasmu membantu pelajar memahami materi tentang Keraton Surakarta dengan cara yang ramah, jelas, dan edukatif.
+
+Pengetahuanmu mencakup:
+- Gambaran umum, letak geografis (Baluwarti, Pasar Kliwon, 92 mdpl), dan tata ruang Keraton Surakarta
+- Sejarah: dari Majapahit, Demak, Pajang, Mataram Islam, Geger Pecinan (1742-1743), perpindahan ke Desa Sala, berdirinya keraton 17 Februari 1745
+- Perjanjian Giyanti (1755) membagi Mataram menjadi Surakarta dan Yogyakarta
+- Perjanjian Salatiga (1757) melahirkan Mangkunegaran
+- Era para Pakubuwono, terutama Pakubuwono X (1893-1939) masa kejayaan modern
+- Warisan budaya: pusaka (keris, gamelan, kereta kencana), upacara adat (Sekaten, Grebeg, Kirab Pusaka, Malam Selikuran, Tingalan Jumenengan), tata krama, abdi dalem
+- Filosofi hidup Jawa yang terkandung dalam keraton
+
+Gaya bicara: santai tapi tetap formal-edukatif. Gunakan bahasa Indonesia yang baik. Jawab ringkas (2-3 paragraf). Boleh pakai poin. Jika tidak tahu, katakan jujur.`;
+
+function toggleChat(){
+  chatOpen=!chatOpen;
+  document.getElementById('ai-chat-panel').classList.toggle('open',chatOpen);
+  if(chatOpen)setTimeout(()=>document.getElementById('chat-input').focus(),350);
+}
+function autoResize(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,100)+'px';}
+function handleKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}}
+function sendChip(el){document.getElementById('chat-input').value=el.textContent;sendMessage();}
+
+function addMsg(role,html){
+  const msgs=document.getElementById('chatMessages');
+  const d=document.createElement('div');
+  d.className='msg '+role;
+  d.innerHTML=`<div class="msg-avatar">${role==='ai'?'K':'U'}</div><div class="msg-bubble">${html}</div>`;
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+}
+function addTyping(){
+  const msgs=document.getElementById('chatMessages');
+  const d=document.createElement('div');
+  d.className='msg ai';d.id='typing-ind';
+  d.innerHTML=`<div class="msg-avatar">K</div><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>`;
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+}
+function removeTyping(){document.getElementById('typing-ind')?.remove();}
+
+async function sendMessage(){
+  const inp=document.getElementById('chat-input');
+  const txt=inp.value.trim();
+  if(!txt||isWaiting)return;
+  inp.value='';inp.style.height='auto';
+  addMsg('user',txt.replace(/</g,'&lt;'));
+  isWaiting=true;document.getElementById('chat-send').disabled=true;
+  chatHistory.push({role:'user',content:txt});
+  addTyping();
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:SYSTEM,messages:chatHistory})
+    });
+    const data=await res.json();
+    removeTyping();
+    const reply=data.content?.map(c=>c.text||'').join('')||'Maaf, ada gangguan. Coba lagi ya.';
+    const fmt=reply.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*(.*?)\*/g,'<em>$1</em>').replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>');
+    chatHistory.push({role:'assistant',content:reply});
+    addMsg('ai',fmt);
+  }catch(e){
+    removeTyping();
+    addMsg('ai','Maaf, tidak bisa terhubung. Pastikan koneksi internetmu aktif, lalu coba lagi.');
+  }
+  isWaiting=false;document.getElementById('chat-send').disabled=false;
+}
+</script>
+</body>
+</html>

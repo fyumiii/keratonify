@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peta Keraton Surakarta — Keratonify</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:      #0F0E17;
+  --cream:    #FBF7F0;
+  --gold:     #C9A84C;
+  --gold-l:   #E2C47A;
+  --sienna:   #8B3A2A;
+  --mid:      #5A5468;
+  --white:    #FFFFFF;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;overflow:hidden;}
+body{font-family:'Outfit',sans-serif;background:var(--ink);color:var(--white);-webkit-font-smoothing:antialiased;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-thumb{background:rgba(201,168,76,.4);border-radius:3px;}
+a{text-decoration:none;color:inherit;}
+
+/* ══ NAV ══ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  background:rgba(15,14,23,.95);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(201,168,76,.12);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:.9rem 5%;}
+.nav-logo{display:flex;align-items:center;gap:9px;}
+.logo-mark{width:30px;height:30px;background:var(--gold);border-radius:5px;display:grid;place-items:center;flex-shrink:0;}
+.logo-mark svg{width:15px;height:15px;color:var(--ink);}
+.logo-text{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--white);}
+.logo-text span{color:var(--gold);}
+.nav-links{display:flex;align-items:center;gap:1.8rem;list-style:none;}
+.nav-links a{font-size:.78rem;font-weight:500;color:rgba(255,255,255,.5);transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);}
+.nav-title{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:600;color:rgba(255,255,255,.6);}
+.nav-title em{color:var(--gold);font-style:italic;}
+
+/* ══ LAYOUT ══ */
+.app{
+  position:fixed;top:50px;left:0;right:0;bottom:0;
+  display:grid;
+  grid-template-columns:1fr 400px;
+}
+
+/* ══ MAP SIDE ══ */
+.map-side{position:relative;overflow:hidden;background:#0c0a07;}
+
+/* Google Maps */
+.gmap{position:absolute;inset:0;}
+.gmap iframe{width:100%;height:100%;border:none;display:block;}
+
+/* Cinematic colour grade */
+.map-grade{
+  position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:
+    linear-gradient(to right,rgba(12,10,7,.6) 0%,transparent 20%,transparent 80%,rgba(12,10,7,.4) 100%),
+    linear-gradient(to bottom,rgba(12,10,7,.5) 0%,transparent 20%,transparent 80%,rgba(12,10,7,.7) 100%);
+  mix-blend-mode:multiply;
+}
+
+/* Map topbar */
+.map-top{
+  position:absolute;top:0;left:0;right:0;z-index:10;
+  padding:.75rem 1rem;
+  background:linear-gradient(to bottom,rgba(12,10,7,.9) 0%,transparent 100%);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.map-tag{font-size:.65rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:6px;}
+.map-tag svg{width:11px;height:11px;}
+.map-mode-badge{
+  font-size:.6rem;font-weight:500;letter-spacing:.5px;
+  color:rgba(255,255,255,.3);
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.07);
+  padding:.18rem .55rem;border-radius:100px;
+}
+
+/* Pin layer */
+.pin-layer{position:absolute;inset:0;z-index:5;pointer-events:none;}
+.pin{
+  position:absolute;pointer-events:all;cursor:pointer;
+  transform:translate(-50%,-100%);
+  display:flex;flex-direction:column;align-items:center;
+}
+.pin-head{
+  width:13px;height:13px;border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 0 3px rgba(201,168,76,.25),0 0 14px rgba(201,168,76,.5);
+  position:relative;z-index:2;
+  transition:transform .2s,box-shadow .2s;
+}
+.pin-head::before{
+  content:'';position:absolute;inset:-7px;border-radius:50%;
+  border:1px solid rgba(201,168,76,.3);
+  animation:ripple 2s ease-out infinite;
+}
+.pin-head::after{
+  content:'';position:absolute;inset:-13px;border-radius:50%;
+  border:1px solid rgba(201,168,76,.12);
+  animation:ripple 2s ease-out .5s infinite;
+}
+.pin-stem{width:1.5px;height:14px;background:linear-gradient(to bottom,var(--gold),transparent);margin-top:-1px;z-index:1;}
+.pin:hover .pin-head{transform:scale(1.4);box-shadow:0 0 0 4px rgba(201,168,76,.3),0 0 22px rgba(201,168,76,.7);}
+.pin.active .pin-head{background:var(--white);box-shadow:0 0 0 3px var(--gold),0 0 20px rgba(201,168,76,.7);}
+.pin.active .pin-stem{background:linear-gradient(to bottom,var(--gold),transparent);}
+
+/* Pin tooltip */
+.pin-tip{
+  position:absolute;bottom:calc(100% + 4px);left:50%;
+  transform:translateX(-50%) translateY(3px);
+  background:rgba(10,8,16,.94);
+  border:1px solid rgba(201,168,76,.22);
+  border-radius:4px;padding:.28rem .65rem;
+  font-size:.68rem;font-weight:600;color:var(--gold);
+  white-space:nowrap;pointer-events:none;
+  opacity:0;transition:opacity .15s,transform .15s;
+  backdrop-filter:blur(8px);
+}
+.pin:hover .pin-tip,.pin.active .pin-tip{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* Map bottom */
+.map-bottom{
+  position:absolute;bottom:0;left:0;right:0;z-index:10;
+  padding:.65rem 1rem;
+  background:linear-gradient(to top,rgba(12,10,7,.85) 0%,transparent 100%);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.map-credit{font-size:.58rem;color:rgba(255,255,255,.18);}
+.map-hint{font-size:.6rem;color:rgba(255,255,255,.25);display:flex;align-items:center;gap:5px;}
+.hint-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.5;}
+
+/* ══ PANEL SIDE ══ */
+.panel-side{
+  background:#100e1a;
+  border-left:1px solid rgba(201,168,76,.1);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+
+/* Panel header */
+.panel-hd{
+  padding:1rem 1.2rem .8rem;
+  border-bottom:1px solid rgba(255,255,255,.05);
+  flex-shrink:0;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.panel-hd-label{font-size:.65rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.22);}
+.area-count-pill{font-size:.6rem;color:rgba(201,168,76,.5);background:rgba(201,168,76,.07);padding:.15rem .55rem;border-radius:100px;font-weight:500;}
+
+/* ── LIST VIEW ── */
+#listView{display:flex;flex-direction:column;flex:1;overflow:hidden;}
+.area-scroll{flex:1;overflow-y:auto;padding:.6rem .8rem;}
+
+.area-row{
+  display:flex;align-items:center;gap:.9rem;
+  padding:.65rem .6rem;
+  border-radius:7px;cursor:pointer;
+  transition:background .18s;
+  border:1px solid transparent;
+  margin-bottom:.2rem;
+}
+.area-row:hover{background:rgba(255,255,255,.04);}
+.area-row.active{background:rgba(201,168,76,.07);border-color:rgba(201,168,76,.2);}
+
+.row-num{
+  font-family:'Playfair Display',serif;
+  font-size:.65rem;font-weight:700;color:rgba(201,168,76,.4);
+  width:14px;flex-shrink:0;text-align:right;
+}
+.row-thumb{
+  width:52px;height:42px;border-radius:5px;flex-shrink:0;overflow:hidden;
+  background:#1a1510;position:relative;
+}
+.row-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s;}
+.area-row:hover .row-thumb img{transform:scale(1.06);}
+.row-info{flex:1;min-width:0;}
+.row-name{font-size:.83rem;font-weight:600;color:var(--white);margin-bottom:.18rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.row-sub{font-size:.66rem;color:rgba(255,255,255,.28);font-weight:300;}
+.row-arrow{color:rgba(255,255,255,.15);flex-shrink:0;transition:color .2s;}
+.area-row:hover .row-arrow,.area-row.active .row-arrow{color:rgba(201,168,76,.5);}
+.row-arrow svg{width:12px;height:12px;}
+
+/* ── DETAIL VIEW ── */
+#detailView{display:none;flex-direction:column;flex:1;overflow:hidden;}
+
+.dv-scroll{flex:1;overflow-y:auto;}
+
+.dv-back{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.68rem;font-weight:600;color:rgba(255,255,255,.3);
+  cursor:pointer;padding:.85rem 1.2rem .5rem;background:none;border:none;
+  transition:color .2s;letter-spacing:.3px;
+}
+.dv-back:hover{color:var(--gold);}
+.dv-back svg{width:13px;height:13px;}
+
+/* Photo + gallery */
+.dv-photo{width:100%;height:210px;position:relative;overflow:hidden;flex-shrink:0;}
+.dv-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+.dv-photo-grad{position:absolute;inset:0;background:linear-gradient(to top,#100e1a 0%,rgba(16,14,26,.2) 60%,transparent 100%);}
+
+.dv-gallery{
+  display:flex;gap:.4rem;padding:.7rem 1rem .2rem;
+  overflow-x:auto;scrollbar-width:none;flex-shrink:0;
+}
+.dv-gallery::-webkit-scrollbar{display:none;}
+.gthumb{
+  width:72px;height:52px;border-radius:4px;flex-shrink:0;
+  object-fit:cover;cursor:pointer;opacity:.5;
+  border:1.5px solid transparent;
+  transition:opacity .2s,border-color .2s;
+}
+.gthumb:hover{opacity:.8;}
+.gthumb.on{opacity:1;border-color:var(--gold);}
+
+/* Detail body */
+.dv-body{padding:.6rem 1.2rem 2rem;}
+.dv-cat{font-size:.62rem;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem;}
+.dv-name{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--white);line-height:1.15;margin-bottom:.5rem;}
+.dv-bar{width:24px;height:2px;background:var(--gold);margin-bottom:.9rem;}
+
+.dv-chips{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:1rem;}
+.chip{font-size:.6rem;font-weight:500;color:rgba(255,255,255,.35);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);padding:.18rem .55rem;border-radius:100px;}
+
+.dv-desc{font-size:.82rem;font-weight:300;color:rgba(255,255,255,.58);line-height:1.85;margin-bottom:1.1rem;}
+
+.dv-meaning{
+  background:rgba(201,168,76,.055);
+  border-left:2px solid rgba(201,168,76,.6);
+  border-radius:0 5px 5px 0;
+  padding:.8rem .95rem;
+}
+.dv-meaning-label{font-size:.58rem;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:rgba(201,168,76,.5);margin-bottom:.35rem;}
+.dv-meaning p{font-family:'Playfair Display',serif;font-size:.85rem;font-style:italic;color:rgba(201,168,76,.78);line-height:1.6;}
+
+/* ══ KEYFRAMES ══ */
+@keyframes ripple{
+  0%{opacity:.5;transform:scale(1);}
+  100%{opacity:0;transform:scale(2.4);}
+}
+
+/* ══ MOBILE ══ */
+@media(max-width:860px){
+  html,body{overflow:auto;}
+  .app{
+    position:static;
+    display:flex;flex-direction:column;
+    height:auto;min-height:100vh;
+  }
+  .map-side{height:55vw;min-height:280px;position:relative;}
+  .panel-side{flex:1;overflow:visible;}
+  #listView,#detailView{overflow:visible;}
+  .area-scroll{overflow:visible;}
+  .dv-scroll{overflow:visible;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-mark">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg>
+      </div>
+      <span class="logo-text">Keraton<span>ify</span></span>
+    </a>
+    <div class="nav-title">Peta <em>Keraton Surakarta</em></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="#" class="active">Peta</a></li>
+      <li><a href="index.html#timeline">Timeline</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- APP -->
+<div class="app">
+
+  <!-- ══ MAP ══ -->
+  <div class="map-side">
+    <!-- Google Maps satellite embed — Keraton Surakarta -->
+    <div class="gmap">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1539.4!2d110.82536!3d-7.57423!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a168000000001%3A0xcca73ac04e4bbb37!2sKraton%20Surakarta%20Hadiningrat!5e1!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+    <div class="map-grade"></div>
+
+    <!-- Top label -->
+    <div class="map-top">
+      <div class="map-tag">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+        Keraton Surakarta Hadiningrat · Solo, Jawa Tengah
+      </div>
+      <div class="map-mode-badge">Google Satellite</div>
+    </div>
+
+    <!-- Pins -->
+    <div class="pin-layer" id="pinLayer">
+      <div class="pin" style="left:50%;top:12%" data-id="alun-lor">
+        <div class="pin-tip">Alun-Alun Lor</div>
+        <div class="pin-head"></div>
+        <div class="pin-stem"></div>
+      </div>
+      <div class="pin" style="left:50%;top:28%" data-id="kamandungan">
+        <div class="pin-tip">Kamandungan</div>
+        <div class="pin-head"></div>
+        <div class="pin-stem"></div>
+      </div>
+      <div class="pin" style="left:50%;top:43%" data-id="sri-manganti">
+        <div class="pin-tip">Sri Manganti</div>
+        <div class="pin-head"></div>
+        <div class="pin-stem"></div>
+      </div>
+      <div class="pin" style="left:49%;top:57%" data-id="kedhaton">
+        <div class="pin-tip">Kedhaton</div>
+        <div class="pin-head"></div>
+        <div class="pin-stem"></div>
+      </div>
+      <div class="pin" style="left:33%;top:52%" data-id="sasana-sewaka">
+        <div class="pin-tip">Sasana Sewaka</div>
+        <div class="pin-head"></div>
+        <div class="pin-stem"></div>
+      </div>
+      <div class="pin" style="left:67%;top:36%" data-id="sitihinggil">
+        <div class="pin-tip">Sitihinggil Lor</div>
+        <div class="pin-head"></div>
+        <div class="pin-stem"></div>
+      </div>
+      <div class="pin" style="left:50%;top:78%" data-id="alun-kidul">
+        <div class="pin-tip">Alun-Alun Kidul</div>
+        <div class="pin-head"></div>
+        <div class="pin-stem"></div>
+      </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="map-bottom">
+      <div class="map-credit">© Google Maps · Data citra satelit</div>
+      <div class="map-hint"><span class="hint-dot"></span>Klik titik emas untuk detail area</div>
+    </div>
+  </div>
+
+  <!-- ══ PANEL ══ -->
+  <div class="panel-side">
+    <div class="panel-hd">
+      <div class="panel-hd-label">Area Keraton</div>
+      <div class="area-count-pill">7 Lokasi</div>
+    </div>
+
+    <!-- LIST -->
+    <div id="listView">
+      <div class="area-scroll">
+
+        <div class="area-row" data-id="alun-lor">
+          <div class="row-num">01</div>
+          <div class="row-thumb">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Alun-Alun_Lor_Solo.jpg/320px-Alun-Alun_Lor_Solo.jpg" alt="Alun-Alun Lor"
+                 onerror="this.style.opacity='.2'">
+          </div>
+          <div class="row-info">
+            <div class="row-name">Alun-Alun Lor</div>
+            <div class="row-sub">Lapangan Utara · Ruang Publik</div>
+          </div>
+          <div class="row-arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        </div>
+
+        <div class="area-row" data-id="kamandungan">
+          <div class="row-num">02</div>
+          <div class="row-thumb">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Kraton_Surakarta_2.jpg/320px-Kraton_Surakarta_2.jpg" alt="Kamandungan"
+                 onerror="this.style.opacity='.2'">
+          </div>
+          <div class="row-info">
+            <div class="row-name">Kamandungan Lor</div>
+            <div class="row-sub">Gerbang Dalam Pertama</div>
+          </div>
+          <div class="row-arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        </div>
+
+        <div class="area-row" data-id="sri-manganti">
+          <div class="row-num">03</div>
+          <div class="row-thumb">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Kraton_Surakarta.jpg/320px-Kraton_Surakarta.jpg" alt="Sri Manganti"
+                 onerror="this.style.opacity='.2'">
+          </div>
+          <div class="row-info">
+            <div class="row-name">Sri Manganti</div>
+            <div class="row-sub">Pendapa Penantian</div>
+          </div>
+          <div class="row-arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        </div>
+
+        <div class="area-row" data-id="kedhaton">
+          <div class="row-num">04</div>
+          <div class="row-thumb">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Kraton_Surakarta_Hadiningrat.jpg/320px-Kraton_Surakarta_Hadiningrat.jpg" alt="Kedhaton"
+                 onerror="this.style.opacity='.2'">
+          </div>
+          <div class="row-info">
+            <div class="row-name">Kedhaton</div>
+            <div class="row-sub">Pusat Keraton · Paling Sakral</div>
+          </div>
+          <div class="row-arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        </div>
+
+        <div class="area-row" data-id="sasana-sewaka">
+          <div class="row-num">05</div>
+          <div class="row-thumb">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Surakarta_Hadiningrat_Palace.jpg/320px-Surakarta_Hadiningrat_Palace.jpg" alt="Sasana Sewaka"
+                 onerror="this.style.opacity='.2'">
+          </div>
+          <div class="row-info">
+            <div class="row-name">Sasana Sewaka</div>
+            <div class="row-sub">Bangsal Sidang Kerajaan</div>
+          </div>
+          <div class="row-arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        </div>
+
+        <div class="area-row" data-id="sitihinggil">
+          <div class="row-num">06</div>
+          <div class="row-thumb">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Sitihinggil_Keraton_Surakarta.jpg/320px-Sitihinggil_Keraton_Surakarta.jpg" alt="Sitihinggil"
+                 onerror="this.style.opacity='.2'">
+          </div>
+          <div class="row-info">
+            <div class="row-name">Sitihinggil Lor</div>
+            <div class="row-sub">Bangsal Singgasana Raja</div>
+          </div>
+          <div class="row-arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        </div>
+
+        <div class="area-row" data-id="alun-kidul">
+          <div class="row-num">07</div>
+          <div class="row-thumb">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Alun-alun_kidul_Surakarta.jpg/320px-Alun-alun_kidul_Surakarta.jpg" alt="Alun-Alun Kidul"
+                 onerror="this.style.opacity='.2'">
+          </div>
+          <div class="row-info">
+            <div class="row-name">Alun-Alun Kidul</div>
+            <div class="row-sub">Lapangan Selatan</div>
+          </div>
+          <div class="row-arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DETAIL -->
+    <div id="detailView">
+      <div class="dv-scroll">
+        <button class="dv-back" id="backBtn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Semua Area
+        </button>
+
+        <!-- Gallery strip -->
+        <div class="dv-gallery" id="dvGallery"></div>
+
+        <!-- Main photo -->
+        <div class="dv-photo" id="dvPhoto">
+          <div class="dv-photo-grad"></div>
+        </div>
+
+        <!-- Body -->
+        <div class="dv-body">
+          <div class="dv-cat" id="dvCat"></div>
+          <div class="dv-name" id="dvName"></div>
+          <div class="dv-bar"></div>
+          <div class="dv-chips" id="dvChips"></div>
+          <div class="dv-desc" id="dvDesc"></div>
+          <div class="dv-meaning">
+            <div class="dv-meaning-label">Fungsi & Makna</div>
+            <p id="dvMeaning"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ── DATA ── */
+const DATA = {
+  'alun-lor':{
+    name:'Alun-Alun Lor',cat:'Ruang Publik · Pintu Utama Keraton',
+    chips:['Luas ±4 Ha','Abad ke-18','2 Beringin Keramat','Pusat Kota Lama'],
+    desc:'Lapangan besar di sisi utara keraton yang berfungsi sebagai ruang transisi antara kota dan keraton. Di tengahnya terdapat dua pohon beringin kembar — Kyai Dewadaru dan Kyai Janadaru — yang dianggap keramat dan dijaga abdi dalem khusus. Sejak abad ke-18, alun-alun ini menjadi pusat kehidupan kota Solo: pasar, perayaan Grebeg Maulud, hingga gladi pasukan kerajaan.',
+    meaning:'Ruang di mana rakyat dan keraton bertemu. Dua beringin kembar melambangkan keseimbangan kosmis — dualitas alam semesta dalam tradisi Jawa.',
+    photos:[
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Alun-Alun_Lor_Solo.jpg/800px-Alun-Alun_Lor_Solo.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Kraton_Surakarta_Hadiningrat.jpg/800px-Kraton_Surakarta_Hadiningrat.jpg',
+    ]
+  },
+  'kamandungan':{
+    name:'Kamandungan Lor',cat:'Gerbang · Kompleks Dalam Pertama',
+    chips:['Gerbang Ke-1','Bangsal Witana','Abdi Dalem Jaga','Protokol Ketat'],
+    desc:'Kamandungan adalah kompleks gerbang yang memisahkan ranah publik dari dalam keraton. Di sini terdapat Bangsal Witana tempat abdi dalem bertugas menerima tamu. Setiap orang yang masuk wajib melewati Kamandungan mengikuti tatacara ketat — berganti pakaian, melepas alas kaki, dan menundukkan kepala sebagai tanda hormat kepada raja.',
+    meaning:'Ambang batas dua dunia. Memasuki Kamandungan berarti melepas ego dan mengenakan sopan santun keraton yang penuh simbolisme.',
+    photos:[
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Kraton_Surakarta_2.jpg/800px-Kraton_Surakarta_2.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Kraton_Surakarta.jpg/800px-Kraton_Surakarta.jpg',
+    ]
+  },
+  'sri-manganti':{
+    name:'Sri Manganti',cat:'Pendapa · Ruang Penantian',
+    chips:['Pendapa Besar','Sebelum Audienssi','Motif Batik Parang','Pra-Kedhaton'],
+    desc:'Pendapa (pavilion terbuka) penantian bagi mereka yang akan menghadap raja. Dihiasi dengan tiang-tiang bergaya Jawa dan ornamen batik bermotif parang rusak. Di sini tamu duduk dalam keheningan, mempersiapkan diri secara fisik dan mental sebelum memasuki Kedhaton — tempat raja berada.',
+    meaning:'"Sri" berarti mulia, "Manganti" berarti menunggu. Ruang ini mengajarkan bahwa kesabaran dan ketenangan adalah syarat untuk menghadap yang lebih tinggi.',
+    photos:[
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Kraton_Surakarta.jpg/800px-Kraton_Surakarta.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Kraton_Surakarta_Hadiningrat.jpg/800px-Kraton_Surakarta_Hadiningrat.jpg',
+    ]
+  },
+  'kedhaton':{
+    name:'Kedhaton',cat:'Inti Keraton · Area Paling Sakral',
+    chips:['Kediaman Raja','Pusaka Kerajaan','Akses Sangat Terbatas','Dalem Ageng'],
+    desc:'Jantung keraton — kompleks privat tempat raja tinggal, beristirahat, dan menyimpan pusaka-pusaka kerajaan. Di dalamnya terdapat Dalem Ageng Prabasuyasa, kediaman utama raja. Akses sangat terbatas — hanya keluarga inti dan abdi dalem terpilih. Di sinilah keris pusaka, pakaian kebesaran, dan benda-benda sakral disimpan dan dirawat dengan ritual khusus.',
+    meaning:'Pusat kekuasaan dan spiritualitas Kasunanan Surakarta. Titik di mana langit dan bumi diyakini bertemu dalam kosmologi Jawa.',
+    photos:[
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Kraton_Surakarta_Hadiningrat.jpg/800px-Kraton_Surakarta_Hadiningrat.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Kraton_Surakarta_2.jpg/800px-Kraton_Surakarta_2.jpg',
+    ]
+  },
+  'sasana-sewaka':{
+    name:'Sasana Sewaka',cat:'Bangsal · Ruang Sidang Kerajaan',
+    chips:['36 Tiang','Sisi Barat Kedhaton','Upacara Kebesaran','Sidang Punggawa'],
+    desc:'Bangsal besar bergaya Jawa klasik dengan 36 tiang penyangga. Berfungsi sebagai ruang sidang kerajaan di mana raja menerima laporan dari para bupati, memimpin upacara adat, dan menyampaikan keputusan kerajaan. Arsitekturnya yang megah mencerminkan kewibawaan Kasunanan Surakarta di puncak kejayaannya.',
+    meaning:'Tempat "sabda pandita ratu" — kata-kata raja adalah undang-undang. Angka 36 tiang melambangkan kelengkapan kekuasaan dalam numerologi Jawa.',
+    photos:[
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Surakarta_Hadiningrat_Palace.jpg/800px-Surakarta_Hadiningrat_Palace.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Kraton_Surakarta_Hadiningrat.jpg/800px-Kraton_Surakarta_Hadiningrat.jpg',
+    ]
+  },
+  'sitihinggil':{
+    name:'Sitihinggil Lor',cat:'Bangsal · Singgasana & Upacara',
+    chips:['Tanah Ditinggikan','Penobatan Raja','Menghadap Alun-Alun','Bangsal Agung'],
+    desc:'"Sitihinggil" berarti tanah yang ditinggikan. Platform batu bertingkat ini menghadap Alun-Alun Lor, menjadi tempat raja duduk di singgasana saat upacara penobatan, peringatan hari besar, dan pengumuman kerajaan kepada rakyat. Posisinya lebih tinggi dari alun-alun menegaskan kedudukan raja secara fisik dan simbolis.',
+    meaning:'Ketinggian fisik melambangkan kemuliaan spiritual. Raja tampak dari alun-alun bagaikan manifestasi kekuasaan ilahi yang memimpin dari atas.',
+    photos:[
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Sitihinggil_Keraton_Surakarta.jpg/800px-Sitihinggil_Keraton_Surakarta.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Kraton_Surakarta_Hadiningrat.jpg/800px-Kraton_Surakarta_Hadiningrat.jpg',
+    ]
+  },
+  'alun-kidul':{
+    name:'Alun-Alun Kidul',cat:'Lapangan Selatan · Lebih Privat',
+    chips:['Sisi Selatan','Tradisi Masangin','2 Beringin','Malam Satu Suro'],
+    desc:'Lapangan di sisi selatan keraton, lebih kecil dan lebih privat dari Alun-Alun Lor. Terkenal dengan tradisi "Masangin" — berjalan di antara dua pohon beringin dengan mata tertutup. Diyakini hanya mereka yang berhati bersih dapat berjalan lurus. Setiap Malam Satu Suro, ribuan orang berkumpul di sini mengikuti kirab budaya keraton.',
+    meaning:'Penutup sumbu kosmis keraton. Melengkapi siklus dari Alun-Alun Lor di utara hingga Alun-Alun Kidul di selatan — perjalanan dari publik ke privat.',
+    photos:[
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Alun-alun_kidul_Surakarta.jpg/800px-Alun-alun_kidul_Surakarta.jpg',
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Alun-Alun_Lor_Solo.jpg/800px-Alun-Alun_Lor_Solo.jpg',
+    ]
+  }
+};
+
+/* ── LOGIC ── */
+const listView   = document.getElementById('listView');
+const detailView = document.getElementById('detailView');
+
+function openDetail(id){
+  const d = DATA[id];
+  if(!d) return;
+
+  // populate detail
+  document.getElementById('dvCat').textContent  = d.cat;
+  document.getElementById('dvName').textContent = d.name;
+  document.getElementById('dvDesc').textContent = d.desc;
+  document.getElementById('dvMeaning').textContent = d.meaning;
+  document.getElementById('dvChips').innerHTML = d.chips.map(c=>`<span class="chip">${c}</span>`).join('');
+
+  // main photo
+  setPhoto(d.photos[0]);
+
+  // gallery
+  const gal = document.getElementById('dvGallery');
+  gal.innerHTML = d.photos.map((p,i)=>
+    `<img class="gthumb${i===0?' on':''}" src="${p}" data-idx="${i}" alt="" onerror="this.style.display='none'">`
+  ).join('');
+  gal.querySelectorAll('.gthumb').forEach(t=>{
+    t.addEventListener('click',()=>{
+      setPhoto(d.photos[+t.dataset.idx]);
+      gal.querySelectorAll('.gthumb').forEach(x=>x.classList.remove('on'));
+      t.classList.add('on');
+    });
+  });
+
+  // pin highlight
+  document.querySelectorAll('.pin').forEach(p=>p.classList.remove('active'));
+  const pin = document.querySelector(`.pin[data-id="${id}"]`);
+  if(pin) pin.classList.add('active');
+
+  // row highlight
+  document.querySelectorAll('.area-row').forEach(r=>r.classList.remove('active'));
+  const row = document.querySelector(`.area-row[data-id="${id}"]`);
+  if(row) row.classList.add('active');
+
+  // swap view
+  listView.style.display = 'none';
+  detailView.style.display = 'flex';
+  document.querySelector('.dv-scroll').scrollTop = 0;
+}
+
+function setPhoto(src){
+  const p = document.getElementById('dvPhoto');
+  p.innerHTML = `<img src="${src}" alt="" onerror="this.style.opacity='.1'"><div class="dv-photo-grad"></div>`;
+}
+
+function closeDetail(){
+  listView.style.display = 'flex';
+  detailView.style.display = 'none';
+  document.querySelectorAll('.pin').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.area-row').forEach(r=>r.classList.remove('active'));
+}
+
+document.getElementById('backBtn').addEventListener('click', closeDetail);
+document.querySelectorAll('.area-row').forEach(r=>r.addEventListener('click',()=>openDetail(r.dataset.id)));
+document.querySelectorAll('.pin').forEach(p=>p.addEventListener('click',()=>openDetail(p.dataset.id)));
+</script>
+</body>
+</html>

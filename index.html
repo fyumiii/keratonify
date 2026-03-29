@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keratonify — Platform Edukasi Sejarah Keraton Surakarta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  --ink:        #0F0E17;
+  --ink-80:     rgba(15,14,23,0.8);
+  --cream:      #FBF7F0;
+  --cream-2:    #F4EDE1;
+  --gold:       #C9A84C;
+  --gold-light: #E2C47A;
+  --gold-pale:  rgba(201,168,76,0.12);
+  --sienna:     #8B3A2A;
+  --sienna-light:#B24C38;
+  --sage:       #3B5249;
+  --white:      #FFFFFF;
+  --mid:        #5A5468;
+  --border:     rgba(201,168,76,0.18);
+  --border-light: rgba(15,14,23,0.08);
+
+  --fs-display: clamp(3rem, 6vw, 5.5rem);
+  --fs-h2:      clamp(2rem, 3.5vw, 3rem);
+  --fs-h3:      1.3rem;
+  --fs-body:    1rem;
+  --fs-sm:      0.875rem;
+  --fs-xs:      0.78rem;
+
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 20px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+
+/* ─── UTILITY ─────────────────────────────────────── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+.tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: var(--fs-xs); font-weight: 600; letter-spacing: 1.8px;
+  text-transform: uppercase; color: var(--sienna);
+  background: rgba(139,58,42,0.07);
+  border: 1px solid rgba(139,58,42,0.15);
+  padding: 0.3rem 0.85rem; border-radius: 100px;
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--gold);
+  color: var(--ink);
+  padding: 0.8rem 1.8rem;
+  border-radius: var(--r-sm);
+  font-family: 'Outfit', sans-serif;
+  font-size: var(--fs-sm); font-weight: 600;
+  letter-spacing: 0.3px;
+  border: none; cursor: pointer;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 20px rgba(201,168,76,0.25);
+}
+.btn-primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(201,168,76,0.35);
+}
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent;
+  color: var(--white);
+  padding: 0.8rem 1.8rem;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm); font-weight: 500;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.btn-ghost:hover {
+  border-color: var(--gold-light);
+  background: rgba(255,255,255,0.06);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent;
+  color: var(--gold);
+  padding: 0.65rem 1.4rem;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-xs); font-weight: 600;
+  letter-spacing: 0.5px;
+  border: 1.5px solid var(--gold);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.btn-outline:hover {
+  background: var(--gold);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+/* ─── NAVBAR ───────────────────────────────────────── */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  transition: all 0.35s ease;
+}
+
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.4rem 5%;
+  max-width: 100%;
+  transition: padding 0.3s;
+}
+
+#nav.scrolled .nav-inner {
+  padding: 0.9rem 5%;
+  background: rgba(15,14,23,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(201,168,76,0.12);
+}
+
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+}
+
+.logo-mark {
+  width: 36px; height: 36px;
+  background: var(--gold);
+  border-radius: var(--r-sm);
+  display: grid; place-items: center;
+  flex-shrink: 0;
+}
+.logo-mark svg { width: 18px; height: 18px; color: var(--ink); }
+
+.logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem; font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.5px;
+}
+.logo-text span { color: var(--gold); }
+
+.nav-links {
+  display: flex; align-items: center; gap: 2.2rem;
+  list-style: none;
+}
+.nav-links a {
+  font-size: var(--fs-sm); font-weight: 500;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 0.3px;
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+  height: 1.5px; background: var(--gold);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.25s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+.nav-cta {
+  color: var(--ink) !important; background: var(--gold);
+  padding: 0.45rem 1.2rem; border-radius: var(--r-sm);
+  font-weight: 600 !important; font-size: var(--fs-xs) !important;
+  letter-spacing: 0.5px; transition: background 0.2s !important;
+}
+.nav-cta::after { display: none !important; }
+.nav-cta:hover { background: var(--gold-light) !important; color: var(--ink) !important; }
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 4px;
+}
+.hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--white); border-radius: 2px;
+  transition: all 0.3s;
+}
+
+/* ─── HERO ─────────────────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+
+/* Real Keraton Surakarta photo from Wikimedia */
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    url('https://indonesiabuzz.com/wp-content/uploads/2025/07/KAMAND1280.jpg')
+    center center / cover no-repeat;
+}
+/* Gradient overlay — centered layout */
+.hero-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(0deg, rgba(10,8,20,0.88) 0%, rgba(10,8,20,0.55) 50%, rgba(10,8,20,0.45) 100%);
+}
+
+/* Subtle grain texture */
+.hero-bg::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size: 180px;
+  opacity: 0.6; pointer-events: none;
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 860px; margin: 0 auto; padding: 0 5%;
+  width: 100%;
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: var(--fs-xs); font-weight: 600;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+.hero-eyebrow-line {
+  display: block; width: 28px; height: 1.5px; background: var(--gold);
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: var(--fs-display);
+  font-weight: 900; line-height: 1.05;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+  max-width: 720px;
+  letter-spacing: -1px;
+}
+.hero-title em {
+  color: var(--gold);
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.hero-sub {
+  font-size: 1.05rem; font-weight: 300;
+  color: rgba(255,255,255,0.7);
+  max-width: 520px; line-height: 1.8;
+  margin-bottom: 2.5rem;
+}
+
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+
+.hero-scroll {
+  position: absolute; right: 5%; bottom: 2.5rem;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: rgba(255,255,255,0.35);
+  font-size: var(--fs-xs); letter-spacing: 1.5px; text-transform: uppercase;
+  font-weight: 500;
+  writing-mode: vertical-rl; rotate: 180deg;
+  z-index: 2;
+}
+.hero-scroll-line {
+  display: block; width: 1.5px; height: 40px;
+  background: linear-gradient(to top, rgba(201,168,76,0.6), transparent);
+}
+
+/* ─── MASALAH — Editorial Spread ────────────────────── */
+#masalah {
+  background: var(--cream);
+  padding: 0;
+  position: relative; overflow: hidden;
+}
+
+/* Top band — dark headline */
+.masalah-top {
+  background: var(--ink);
+  padding: 5rem 0 4rem;
+  position: relative;
+}
+.masalah-top::after {
+  content: '';
+  position: absolute; bottom: -1px; left: 0; right: 0;
+  height: 60px;
+  background: var(--cream);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+
+.masalah-top-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  align-items: stretch;
+}
+
+/* Left: big pullquote */
+.masalah-pullquote {
+  padding: 2rem 4rem 2rem 0;
+  border-right: 1px solid rgba(201,168,76,0.15);
+  display: flex; flex-direction: column; justify-content: center;
+}
+
+.masalah-issue-label {
+  display: flex; align-items: center; gap: 10px;
+  font-size: var(--fs-xs); font-weight: 600;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 2rem;
+}
+.masalah-issue-label span {
+  display: block; width: 20px; height: 1.5px; background: var(--gold);
+}
+
+.masalah-bigquote {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+  font-weight: 400; font-style: italic;
+  color: var(--white);
+  line-height: 1.4;
+  position: relative;
+  padding-left: 1.5rem;
+}
+.masalah-bigquote::before {
+  content: '"';
+  position: absolute; left: 0; top: -0.2rem;
+  font-size: 3rem; color: var(--gold);
+  line-height: 1; font-style: normal;
+}
+.masalah-bigquote-source {
+  margin-top: 1.5rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: var(--fs-xs); font-weight: 500;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  padding-left: 1.5rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.masalah-bigquote-source::before {
+  content: ''; display: block;
+  width: 20px; height: 1px;
+  background: rgba(255,255,255,0.25);
+}
+
+/* Right: stacked data points */
+.masalah-data-col {
+  padding: 2rem 0 2rem 4rem;
+  display: flex; flex-direction: column; gap: 0;
+}
+.masalah-data-item {
+  padding: 1.8rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex; align-items: flex-start; gap: 1.5rem;
+}
+.masalah-data-item:last-child { border-bottom: none; }
+
+.mdi-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem; font-weight: 900; line-height: 1;
+  color: var(--gold); min-width: 90px;
+  letter-spacing: -2px;
+}
+.mdi-text h4 {
+  font-size: 0.9rem; font-weight: 600;
+  color: var(--white); margin-bottom: 0.3rem;
+}
+.mdi-text p {
+  font-size: var(--fs-sm); font-weight: 300;
+  color: rgba(255,255,255,0.4); line-height: 1.6;
+}
+
+/* Bottom band — problem cards as newspaper columns */
+.masalah-bottom {
+  padding: 5rem 0 6rem;
+}
+
+.masalah-bottom-header {
+  display: flex; align-items: baseline; gap: 2rem;
+  margin-bottom: 3rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--ink);
+}
+.masalah-bottom-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; font-weight: 700;
+  color: var(--ink); text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.masalah-bottom-header .mh-line {
+  flex: 1; height: 1px; background: rgba(15,14,23,0.12);
+}
+.masalah-bottom-header .mh-count {
+  font-size: var(--fs-xs); color: var(--mid);
+  font-weight: 500; letter-spacing: 1px;
+}
+
+.masalah-columns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+.masalah-col-item {
+  padding: 0 2rem 0 0;
+  border-right: 1px solid rgba(15,14,23,0.1);
+  margin-right: 2rem;
+}
+.masalah-col-item:last-child {
+  border-right: none; margin-right: 0; padding-right: 0;
+}
+
+.mci-index {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.75rem; font-weight: 700;
+  color: var(--sienna);
+  letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.mci-index::after {
+  content: ''; flex: 1; height: 1px; background: rgba(139,58,42,0.2);
+}
+
+.mci-icon {
+  width: 36px; height: 36px;
+  background: rgba(15,14,23,0.05);
+  border-radius: 6px;
+  display: grid; place-items: center;
+  margin-bottom: 0.9rem;
+}
+.mci-icon svg { width: 16px; height: 16px; color: var(--ink); }
+
+.masalah-col-item h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; font-weight: 700;
+  color: var(--ink); margin-bottom: 0.6rem;
+  line-height: 1.3;
+}
+.masalah-col-item p {
+  font-size: var(--fs-sm); font-weight: 300;
+  color: var(--mid); line-height: 1.75;
+}
+
+/* ─── SOLUSI — Textbook / Handbook style ────────────── */
+#solusi {
+  background: var(--ink);
+  padding: 7rem 0;
+  position: relative; overflow: hidden;
+}
+
+/* Subtle ruled lines background */
+#solusi::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(
+    180deg,
+    rgba(255,255,255,0.025) 0px,
+    rgba(255,255,255,0.025) 1px,
+    transparent 1px,
+    transparent 60px
+  );
+  pointer-events: none;
+}
+
+.solusi-layout {
+  position: relative; z-index: 1;
+}
+
+/* Chapter header — like a textbook chapter opener */
+.solusi-chapter {
+  display: flex; align-items: center; gap: 2rem;
+  margin-bottom: 4rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+.solusi-chapter-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem; font-weight: 900; line-height: 1;
+  color: rgba(201,168,76,0.12);
+  letter-spacing: -4px; flex-shrink: 0;
+}
+.solusi-chapter-text {}
+.solusi-chapter-label {
+  font-size: var(--fs-xs); font-weight: 600;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.5rem;
+}
+.solusi-chapter-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700; color: var(--white); line-height: 1.15;
+}
+.solusi-chapter-title em { color: var(--gold); font-style: italic; }
+
+/* Three "handbook entries" — asymmetric, like a real reference guide */
+.solusi-entries {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 0;
+}
+
+.solusi-entry {
+  padding: 2.5rem 2.5rem 2.5rem 0;
+  border-right: 1px solid rgba(201,168,76,0.1);
+  position: relative;
+}
+.solusi-entry:last-child { border-right: none; padding-right: 0; }
+.solusi-entry:not(:first-child) { padding-left: 2.5rem; }
+
+/* Entry number as a sidebar marker */
+.se-marker {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 2rem;
+}
+.se-marker-num {
+  font-family: 'Playfair Display', serif;
+  font-size: var(--fs-xs); font-weight: 700;
+  color: var(--gold); letter-spacing: 1px;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.2);
+  width: 28px; height: 28px;
+  border-radius: 4px;
+  display: grid; place-items: center;
+  flex-shrink: 0;
+}
+.se-marker-line {
+  flex: 1; height: 1px;
+  background: rgba(201,168,76,0.12);
+}
+
+.se-icon {
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  margin-bottom: 1.2rem;
+}
+.se-icon svg { width: 28px; height: 28px; }
+.se-icon.a svg { color: var(--gold); }
+.se-icon.b svg { color: #7EA89E; }
+.se-icon.c svg { color: #B87E6A; }
+
+.solusi-entry h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--white); margin-bottom: 0.75rem;
+  line-height: 1.25;
+}
+
+.solusi-entry p {
+  font-size: var(--fs-sm); font-weight: 300;
+  color: rgba(255,255,255,0.5); line-height: 1.85;
+  margin-bottom: 1.5rem;
+}
+
+/* "Key insight" callout — like a textbook sidebar */
+.se-callout {
+  background: rgba(201,168,76,0.06);
+  border-left: 2px solid var(--gold);
+  padding: 0.85rem 1rem;
+  border-radius: 0 4px 4px 0;
+}
+.se-callout p {
+  font-size: var(--fs-xs); font-weight: 500;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.6; margin: 0;
+  font-style: italic;
+}
+
+/* Bottom stat row */
+.solusi-footer-row {
+  margin-top: 4rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid rgba(201,168,76,0.1);
+  display: flex; gap: 3rem; align-items: center;
+}
+.sfr-label {
+  font-size: var(--fs-xs); font-weight: 600;
+  letter-spacing: 1.8px; text-transform: uppercase;
+  color: rgba(255,255,255,0.25);
+  white-space: nowrap;
+}
+.sfr-items {
+  display: flex; gap: 3rem; flex-wrap: wrap;
+}
+.sfr-item {
+  display: flex; align-items: center; gap: 10px;
+}
+.sfr-item svg { width: 15px; height: 15px; color: var(--gold); flex-shrink: 0; }
+.sfr-item span {
+  font-size: var(--fs-sm); font-weight: 400;
+  color: rgba(255,255,255,0.45);
+}
+
+/* ─── FITUR ─────────────────────────────────────────── */
+#fitur {
+  background: var(--cream-2);
+  padding: 7rem 0;
+}
+
+.fitur-head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 3.5rem; gap: 2rem;
+}
+.fitur-head .tag { background: rgba(15,14,23,0.06); border-color: var(--border-light); color: var(--mid); }
+
+.f-title {
+  font-family: 'Playfair Display', serif;
+  font-size: var(--fs-h2); font-weight: 700;
+  color: var(--ink); line-height: 1.2;
+  margin-top: 0.75rem;
+}
+.f-title em { color: var(--gold); font-style: italic; }
+
+.f-desc {
+  font-size: var(--fs-sm); font-weight: 300;
+  color: var(--mid); line-height: 1.8;
+  max-width: 340px; text-align: right;
+}
+
+.fitur-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+}
+
+.fitur-card {
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--r-md);
+  padding: 1.8rem 1.4rem;
+  display: flex; flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  position: relative; overflow: hidden;
+}
+.fitur-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(15,14,23,0.1);
+  border-color: rgba(201,168,76,0.35);
+}
+
+.fc-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem; font-weight: 900;
+  color: rgba(201,168,76,0.08);
+  position: absolute; top: 0.5rem; right: 0.8rem;
+  line-height: 1; pointer-events: none;
+  transition: color 0.3s;
+}
+.fitur-card:hover .fc-num { color: rgba(201,168,76,0.14); }
+
+.fc-icon {
+  width: 44px; height: 44px;
+  border-radius: 9px;
+  display: grid; place-items: center;
+  margin-bottom: 1.2rem;
+}
+.fc-icon svg { width: 20px; height: 20px; }
+
+.fc-icon.t1 { background: rgba(201,168,76,0.1); }
+.fc-icon.t1 svg { color: #a07828; }
+.fc-icon.t2 { background: rgba(139,58,42,0.08); }
+.fc-icon.t2 svg { color: var(--sienna); }
+.fc-icon.t3 { background: rgba(59,82,73,0.08); }
+.fc-icon.t3 svg { color: var(--sage); }
+.fc-icon.t4 { background: rgba(15,14,23,0.07); }
+.fc-icon.t4 svg { color: var(--mid); }
+.fc-icon.t5 { background: rgba(178,76,56,0.08); }
+.fc-icon.t5 svg { color: var(--sienna-light); }
+
+.fitur-card h3 {
+  font-size: 0.95rem; font-weight: 600;
+  color: var(--ink); margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+.fitur-card p {
+  font-size: var(--fs-xs); font-weight: 300;
+  color: var(--mid); line-height: 1.7;
+  flex: 1;
+}
+
+.fc-arrow {
+  margin-top: 1.2rem; align-self: flex-start;
+  width: 28px; height: 28px;
+  border: 1px solid var(--border-light);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  transition: background 0.2s, border-color 0.2s;
+}
+.fc-arrow svg { width: 12px; height: 12px; color: var(--mid); transition: color 0.2s; }
+.fitur-card:hover .fc-arrow {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.fitur-card:hover .fc-arrow svg { color: var(--ink); }
+
+/* ─── TIMELINE ──────────────────────────────────────── */
+#timeline {
+  background: var(--ink);
+  padding: 7rem 0;
+  position: relative; overflow: hidden;
+}
+#timeline::before {
+  content: '';
+  position: absolute; bottom: -200px; left: -200px;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(139,58,42,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.tl-head { margin-bottom: 4rem; }
+.tl-head .tag { background: rgba(201,168,76,0.1); border-color: rgba(201,168,76,0.2); color: var(--gold-light); }
+
+.tl-title {
+  font-family: 'Playfair Display', serif;
+  font-size: var(--fs-h2); font-weight: 700;
+  color: var(--white); line-height: 1.2;
+  margin: 1rem 0 0;
+}
+.tl-title em { color: var(--gold); font-style: italic; }
+
+/* Horizontal scroll timeline */
+.tl-track {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  position: relative;
+}
+
+/* Connecting line */
+.tl-track::before {
+  content: '';
+  position: absolute; top: 28px; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), rgba(201,168,76,0.2));
+  z-index: 0;
+}
+
+.tl-item {
+  position: relative; z-index: 1;
+  padding: 0 1.5rem 0 0;
+}
+.tl-item:last-child { padding-right: 0; }
+
+.tl-dot-wrap {
+  display: flex; align-items: center;
+  margin-bottom: 2rem;
+}
+.tl-dot {
+  width: 18px; height: 18px; flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--gold);
+  position: relative;
+  transition: transform 0.2s;
+}
+.tl-dot::after {
+  content: '';
+  position: absolute; inset: 3px;
+  background: var(--gold);
+  border-radius: 50%;
+  transform: scale(0);
+  transition: transform 0.25s;
+}
+.tl-item:hover .tl-dot { transform: scale(1.2); }
+.tl-item:hover .tl-dot::after { transform: scale(1); }
+
+.tl-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(201,168,76,0.1);
+  border-radius: var(--r-md);
+  padding: 1.6rem;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  cursor: default;
+}
+.tl-item:hover .tl-card {
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(201,168,76,0.25);
+  transform: translateY(-3px);
+}
+
+.tl-year {
+  font-size: var(--fs-xs); font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.5rem;
+}
+
+.tl-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; font-weight: 700;
+  color: var(--white); margin-bottom: 0.6rem;
+  line-height: 1.3;
+}
+.tl-card p {
+  font-size: var(--fs-sm); font-weight: 300;
+  color: rgba(255,255,255,0.45); line-height: 1.7;
+  margin-bottom: 1.2rem;
+}
+
+.tl-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.tl-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 0.35rem 0.8rem;
+  border-radius: 4px; cursor: pointer;
+  transition: all 0.2s; border: none;
+}
+.tl-btn.primary {
+  background: var(--gold); color: var(--ink);
+}
+.tl-btn.primary:hover { background: var(--gold-light); }
+
+.tl-btn.ghost {
+  background: transparent;
+  color: rgba(255,255,255,0.5);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.tl-btn.ghost:hover {
+  border-color: rgba(201,168,76,0.3);
+  color: var(--gold);
+}
+.tl-btn svg { width: 11px; height: 11px; }
+
+
+
+/* ─── FOOTER ─────────────────────────────────────────── */
+footer {
+  background: #090810;
+  padding: 4.5rem 0 2rem;
+  border-top: 1px solid rgba(201,168,76,0.1);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr 1fr;
+  gap: 4rem;
+  padding-bottom: 3.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  margin-bottom: 2rem;
+}
+
+.footer-brand p {
+  font-size: var(--fs-sm); font-weight: 300;
+  color: rgba(255,255,255,0.35);
+  line-height: 1.8; margin-top: 1rem;
+  max-width: 300px;
+}
+.footer-brand .nav-logo { margin-bottom: 0; }
+
+.footer-col h5 {
+  font-size: var(--fs-xs); font-weight: 600;
+  letter-spacing: 1.8px; text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 1.2rem;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+.footer-col a {
+  font-size: var(--fs-sm); font-weight: 300;
+  color: rgba(255,255,255,0.35);
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--gold); }
+
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 0.75rem;
+}
+.footer-bottom p {
+  font-size: var(--fs-xs); font-weight: 300;
+  color: rgba(255,255,255,0.2);
+}
+.footer-bottom span { color: var(--gold); }
+
+/* ─── REVEAL ANIMATION ───────────────────────────────── */
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ─── RESPONSIVE ─────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .fitur-grid { grid-template-columns: repeat(3, 1fr); }
+  .tl-track { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .tl-track::before { display: none; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .masalah-top-inner { grid-template-columns: 1fr; gap: 0; }
+  .masalah-pullquote { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.15); padding: 0 0 2.5rem; margin-bottom: 2.5rem; }
+  .masalah-data-col { padding: 0; }
+  .masalah-data-item { padding: 1.2rem 0; }
+  .solusi-entries { grid-template-columns: 1fr; gap: 0; }
+  .solusi-entry { padding: 2rem 0; border-right: none; border-bottom: 1px solid rgba(201,168,76,0.1); }
+  .solusi-entry:last-child { border-bottom: none; }
+  .solusi-entry:not(:first-child) { padding-left: 0; }
+}
+@media (max-width: 860px) {
+  .masalah-columns { grid-template-columns: 1fr 1fr; }
+  .masalah-col-item { border-right: none; padding-right: 0; margin-right: 0; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(15,14,23,0.08); }
+  .masalah-col-item:nth-child(odd) { padding-right: 1rem; }
+  .masalah-col-item:last-child { border-bottom: none; }
+  .fitur-grid { grid-template-columns: repeat(2, 1fr); }
+  .fitur-head { flex-direction: column; align-items: flex-start; }
+  .f-desc { text-align: left; max-width: 100%; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .sfr-items { gap: 1.5rem; }
+  .solusi-footer-row { flex-direction: column; align-items: flex-start; gap: 1rem; }
+}
+@media (max-width: 600px) {
+  .masalah-columns { grid-template-columns: 1fr; }
+  .masalah-col-item:nth-child(odd) { padding-right: 0; }
+  .fitur-grid { grid-template-columns: 1fr; }
+  .tl-track { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+  .hero-actions { flex-direction: column; }
+  .masalah-bottom-header { flex-wrap: wrap; }
+  .solusi-chapter { flex-direction: column; gap: 1rem; }
+  .solusi-chapter-num { font-size: 4rem; }
+}
+
+/* Mobile menu */
+.mob-nav {
+  display: none; position: fixed; inset: 0; z-index: 1000;
+  background: rgba(9,8,16,0.97); flex-direction: column;
+  align-items: center; justify-content: center; gap: 2.2rem;
+}
+.mob-nav.open { display: flex; }
+.mob-nav a {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 700; color: var(--white);
+  transition: color 0.2s;
+}
+.mob-nav a:hover { color: var(--gold); }
+.mob-close {
+  position: absolute; top: 1.5rem; right: 5%;
+  background: none; border: none; cursor: pointer;
+  color: var(--white); display: grid; place-items: center;
+}
+.mob-close svg { width: 24px; height: 24px; }
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ─────────────────────────────────────────── -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <div class="logo-mark">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg>
+      </div>
+      <span class="logo-text">Keraton<span>ify</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#masalah">Masalah</a></li>
+      <li><a href="#solusi">Solusi</a></li>
+      <li><a href="#fitur">Fitur</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#cta-strip" class="nav-cta">Mulai Jelajah</a></li>
+    </ul>
+    <button class="hamburger" onclick="document.getElementById('mobNav').classList.add('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mob-nav" id="mobNav">
+  <button class="mob-close" onclick="document.getElementById('mobNav').classList.remove('open')">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <a href="#masalah" onclick="document.getElementById('mobNav').classList.remove('open')">Masalah</a>
+  <a href="#solusi" onclick="document.getElementById('mobNav').classList.remove('open')">Solusi</a>
+  <a href="#fitur" onclick="document.getElementById('mobNav').classList.remove('open')">Fitur</a>
+  <a href="#timeline" onclick="document.getElementById('mobNav').classList.remove('open')">Timeline</a>
+</div>
+
+<!-- ── HERO ───────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-line"></span>
+      Platform Edukasi Digital 
+       <span class="hero-eyebrow-line"></span>
+    </div>
+    <h1 class="hero-title">
+      Jelajahi Sejarah<br>
+      <em>Keraton Surakarta</em><br>
+      Secara Modern
+    </h1>
+    <p class="hero-sub">
+      Keratonify menghadirkan sejarah Keraton Surakarta dalam format digital yang interaktif, visual, dan mudah dipahami oleh generasi muda.
+    </p>
+    <div class="hero-actions">
+      <a href="#fitur" class="btn-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+        Mulai Jelajah
+      </a>
+      <a href="#timeline" class="btn-ghost">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Lihat Timeline
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span class="hero-scroll-line"></span>
+    Scroll
+  </div>
+</section>
+
+<!-- ── MASALAH — Editorial Spread ─────────────────────── -->
+<section id="masalah">
+
+  <!-- Top: dark pullquote + data -->
+  <div class="masalah-top">
+    <div class="container">
+      <div class="masalah-top-inner">
+
+        <!-- Left: big italic pullquote -->
+        <div class="masalah-pullquote reveal">
+          <div class="masalah-issue-label">
+            <span></span>
+            Identifikasi Masalah
+          </div>
+          <blockquote class="masalah-bigquote">
+            Sejarah yang tak dikenal<br>adalah identitas yang hilang<br>sebelum sempat ditemukan.
+          </blockquote>
+          <div class="masalah-bigquote-source">Keratonify Research · 2026</div>
+        </div>
+
+        <!-- Right: stacked data points -->
+        <div class="masalah-data-col reveal">
+          <div class="masalah-data-item">
+            <div class="mdi-number">73%</div>
+            <div class="mdi-text">
+              <h4>Kurang memahami sejarah lokal</h4>
+              <p>Mayoritas pelajar di Kota Solo tidak dapat menjelaskan peristiwa penting terkait Keraton Surakarta.</p>
+            </div>
+          </div>
+          <div class="masalah-data-item">
+            <div class="mdi-number">300<span style="font-size:1.5rem">+</span></div>
+            <div class="mdi-text">
+              <h4>Tahun sejarah yang terlupakan</h4>
+              <p>Lebih dari tiga abad perjalanan Keraton Surakarta tidak tersampaikan secara efektif kepada generasi kini.</p>
+            </div>
+          </div>
+          <div class="masalah-data-item">
+            <div class="mdi-number">1 <span style="font-size:1.2rem;letter-spacing:0">dari 5</span></div>
+            <div class="mdi-text">
+              <h4>Pelajar pernah mengunjungi Keraton</h4>
+              <p>Rendahnya minat kunjungan berdampak pada lemahnya ikatan emosional terhadap warisan budaya sendiri.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom: newspaper column layout -->
+  <div class="masalah-bottom">
+    <div class="container">
+      <div class="masalah-bottom-header">
+        <h3>Akar Permasalahan</h3>
+        <div class="mh-line"></div>
+        <span class="mh-count">4 Isu Utama</span>
+      </div>
+      <div class="masalah-columns">
+
+        <div class="masalah-col-item reveal">
+          <div class="mci-index">
+            Isu 01
+          </div>
+          <div class="mci-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h4>Krisis Identitas Budaya</h4>
+          <p>Generasi muda tidak mengenal keraton yang berdiri megah di depan mereka. Warisan diwariskan, tetapi tidak diterima.</p>
+        </div>
+
+        <div class="masalah-col-item reveal">
+          <div class="mci-index">
+            Isu 02
+          </div>
+          <div class="mci-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <h4>Media Belajar yang Kaku</h4>
+          <p>Buku teks konvensional menyajikan sejarah secara linear dan dingin tanpa konteks visual yang relevan bagi Gen Z.</p>
+        </div>
+
+        <div class="masalah-col-item reveal">
+          <div class="mci-index">
+            Isu 03
+          </div>
+          <div class="mci-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h4>Minimnya Platform Digital</h4>
+          <p>Belum ada platform edukatif yang secara khusus mengemas sejarah Keraton Surakarta dengan pendekatan modern.</p>
+        </div>
+
+        <div class="masalah-col-item reveal">
+          <div class="mci-index">
+            Isu 04
+          </div>
+          <div class="mci-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <h4>Dampak Pariwisata Budaya</h4>
+          <p>Rendahnya literasi sejarah lokal berkorelasi langsung dengan menurunnya minat wisata budaya di Kota Solo.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SOLUSI — Handbook / Textbook Style ──────────────── -->
+<section id="solusi">
+  <div class="container solusi-layout">
+
+    <!-- Chapter opener -->
+    <div class="solusi-chapter reveal">
+      <div class="solusi-chapter-num">02</div>
+      <div class="solusi-chapter-text">
+        <div class="solusi-chapter-label">Solusi · Keratonify</div>
+        <h2 class="solusi-chapter-title">Bagaimana Keratonify<br><em>Menjawab Tantangan Ini?</em></h2>
+      </div>
+    </div>
+
+    <!-- Three handbook entries -->
+    <div class="solusi-entries reveal">
+
+      <!-- Entry 1 -->
+      <div class="solusi-entry">
+        <div class="se-marker">
+          <div class="se-marker-num">A</div>
+          <div class="se-marker-line"></div>
+        </div>
+        <div class="se-icon a">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16"/><path d="M16 6v16"/></svg>
+        </div>
+        <h3>Konten Visual &amp; Interaktif</h3>
+        <p>Kami percaya sejarah bukan sekadar teks  ia adalah gambar, peta, alur waktu, dan cerita. Setiap materi di Keratonify dirancang agar dapat dilihat, ditelusuri, dan dirasakan oleh pengguna, bukan sekadar dibaca.</p>
+        <div class="se-callout">
+          <p>Timeline interaktif, infografis kontekstual, dan peta Keraton membantu pengguna memahami sejarah secara spasial dan temporal sekaligus.</p>
+        </div>
+      </div>
+
+      <!-- Entry 2 -->
+      <div class="solusi-entry">
+        <div class="se-marker">
+          <div class="se-marker-num">B</div>
+          <div class="se-marker-line"></div>
+        </div>
+        <div class="se-icon b">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3>Akses Tanpa Batas, Kapan Saja</h3>
+        <p>Belajar sejarah tidak harus di kelas atau di museum. Platform Keratonify dapat diakses dari perangkat apa pun kapan pun pengguna ingin tahu lebih banyak tentang Keraton Surakarta.</p>
+        <div class="se-callout">
+          <p>Desain responsif dan konten yang ringan memastikan pengalaman belajar yang lancar bahkan pada koneksi internet terbatas sekalipun.</p>
+        </div>
+      </div>
+
+      <!-- Entry 3 -->
+      <div class="solusi-entry">
+        <div class="se-marker">
+          <div class="se-marker-num">C</div>
+          <div class="se-marker-line"></div>
+        </div>
+        <div class="se-icon c">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <h3>Kurikulum Berbasis Kearifan Lokal</h3>
+        <p>Semua materi dikurasi khusus dengan fokus pada Keraton Surakarta bukan sejarah nasional yang generik. Ini adalah platform yang diciptakan untuk, dan tentang, Kota Solo.</p>
+        <div class="se-callout">
+          <p>Dari Kerajaan Mataram, Perjanjian Giyanti, hingga masa Pakubuwana XIII — setiap era memiliki bab tersendiri yang mendalam.</p>
+        </div>
+      </div>
+
+    </div>
+
+    
+
+  </div>
+</section>
+
+<!-- ── FITUR ───────────────────────────────────────────── -->
+<section id="fitur">
+  <div class="container">
+    <div class="fitur-head reveal">
+      <div>
+        <div class="tag">Fitur Unggulan</div>
+        <h2 class="f-title">Lima Cara Belajar<br><em>Sejarah yang Berbeda</em></h2>
+      </div>
+      <p class="f-desc">Setiap fitur dirancang untuk memberikan pengalaman belajar yang unik, menarik, dan mudah diingat.</p>
+    </div>
+
+    <div class="fitur-grid reveal">
+      <!-- 1 -->
+      <div class="fitur-card">
+        <div class="fc-num">01</div>
+        <div class="fc-icon t1">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>Timeline Sejarah</h3>
+        <p>Alur sejarah visual dari Mataram hingga kini dalam satu garis waktu interaktif.</p>
+        <a href="#timeline">
+          <div class="fc-arrow">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+        </a>
+      </div>
+      <!-- 2 -->
+      <div class="fitur-card">
+        <div class="fc-num">02</div>
+        <div class="fc-icon t2">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h3>Tokoh Raja</h3>
+        <p>Biografi lengkap raja-raja Pakubuwana I hingga XIII berikut pencapaian dan warisan mereka.</p>
+        <a href="silsilah.html">
+          <div class="fc-arrow">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+        </a>
+      </div>
+      <!-- 3 -->
+      <div class="fitur-card">
+        <div class="fc-num">03</div>
+        <div class="fc-icon t3">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <h3>Materi Sejarah</h3>
+        <p>Artikel mendalam, infografis, dan rangkuman materi sejarah yang kuratif dan terpercaya.</p>
+       <a href="materi.html">
+         <div class="fc-arrow">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+       </a>
+      </div>
+      <!-- 4 -->
+      <div class="fitur-card">
+        <div class="fc-num">04</div>
+        <div class="fc-icon t4">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+        </div>
+        <h3>Fun fact keraton</h3>
+        <p>Fakta-fakta unik dan menarik seputar Keraton Surakarta yang jarang diketahui.</p>
+        <div class="fc-arrow">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+      </div>
+      <!-- 5 -->
+      <div class="fitur-card">
+        <div class="fc-num">05</div>
+        <div class="fc-icon t5">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <h3>Kuis Edukasi</h3>
+        <p>Uji pemahamanmu lewat kuis interaktif yang seru yang mengasah pengetahuanmu.</p>
+       <a href="quiz.html">
+         <div class="fc-arrow">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+       </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TIMELINE ────────────────────────────────────────── -->
+<section id="timeline">
+  <div class="container">
+    <div class="tl-head reveal">
+      <div class="tag">
+        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Perjalanan Sejarah
+      </div>
+      <h2 class="tl-title">Alur Sejarah<br><em>Keraton Surakarta</em></h2>
+    </div>
+
+    <div class="tl-track reveal">
+      <!-- Item 1 -->
+      <div class="tl-item">
+        <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+        <div class="tl-card">
+          <div class="tl-year">Abad ke-15</div>
+          <h3>Asal-Usul Keraton Surakarta</h3>
+          <p>Berawal dari runtuhnya Majapahit (akhir abad ke-15), kekuasaan berlanjut ke Demak, Pajang, hingga Mataram Islam (1586)
+             yang menjadi cikal bakal Kasunanan Surakarta.</p>
+          <div class="tl-actions">
+            <button class="tl-btn primary">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              Pelajari
+            </button>
+            <a href="asal usul keraton.html">
+              <button class="tl-btn ghost">Lihat Materi</button>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="tl-item">
+        <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+        <div class="tl-card">
+          <div class="tl-year">1742 – 1745</div>
+          <h3>Perpindahan keraton ke surakarta</h3>
+          <p>Akibat Geger Pecinan, Kartasura rusak parah. Pakubuwono II memindahkan keraton ke Desa Sala pada 17 Februari 1745, menandai lahirnya Surakarta.</p>
+          <div class="tl-actions">
+            <button class="tl-btn primary">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              Pelajari
+            </button>
+            <a href="perpindahan kraton ke surakarta.html">
+              <button class="tl-btn ghost">Lihat Materi</button>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="tl-item">
+        <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+        <div class="tl-card">
+          <div class="tl-year">1755 – 1757</div>
+          <h3>Perjanjian Giyanti & Salatiga</h3>
+          <p>Perjanjian Giyanti dan Perjanjian Salatiga membagi Mataram menjadi Surakarta, Yogyakarta, dan Mangkunegaran.</p>
+          <div class="tl-actions">
+            <button class="tl-btn primary">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              Pelajari
+            </button>
+            <a href="perjanjian giyanti.html">
+              <button class="tl-btn ghost">Selengkapnya</button>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="tl-item">
+        <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+        <div class="tl-card">
+          <div class="tl-year">1745 — sekarang</div>
+          <h3>Era Pakubuwana</h3>
+          <p>Dari Pakubuwana I hingga XIII, keraton terus menjaga tradisi, seni, dan filosofi Jawa yang adiluhung.</p>
+          <div class="tl-actions">
+            <button class="tl-btn primary">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              Pelajari
+            </button>
+            <a href="era pakubuwono.html">
+               <button class="tl-btn ghost">Selengkapya</button>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── FOOTER ──────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#hero" class="nav-logo">
+          <div class="logo-mark">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg>
+          </div>
+          <span class="logo-text">Keraton<span>ify</span></span>
+        </a>
+        <p>Platform edukasi digital yang menghidupkan sejarah Keraton Surakarta untuk generasi muda melalui teknologi modern.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Platform</h5>
+        <ul>
+          <li><a href="#fitur">Timeline Sejarah</a></li>
+          <li><a href="#fitur">Tokoh Raja</a></li>
+          <li><a href="#fitur">Materi Sejarah</a></li>
+          <li><a href="#fitur">Peta Keraton</a></li>
+          <li><a href="#fitur">Kuis Edukasi</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Navigasi</h5>
+        <ul>
+          <li><a href="#masalah">Masalah</a></li>
+          <li><a href="#solusi">Solusi</a></li>
+          <li><a href="#fitur">Fitur</a></li>
+          <li><a href="#timeline">Timeline</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Tentang</h5>
+        <ul>
+          <li><a href="#">Tentang Kami</a></li>
+          <li><a href="#">Tim Pengembang</a></li>
+          <li><a href="#">Kontak</a></li>
+          <li><a href="#">Kebijakan Privasi</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>Keratonify</span>.
+      
+    </div>
+  </div>
+</footer>
+
+<script>
+// ─── Navbar scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+// ─── Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+revealEls.forEach(el => io.observe(el));
+
+// ─── Timeline btn hover hint
+document.querySelectorAll('.tl-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const label = this.textContent.trim();
+    // Placeholder: future navigation
+    console.log('Navigate to:', label);
+  });
+});
+
+
+document.querySelectorAll('.fitur-card').forEach(card => {
+  card.addEventListener('click', () => {
+    document.querySelectorAll('.fitur-card').forEach(c => c.style.borderColor = '');
+    card.style.borderColor = 'rgba(201,168,76,0.5)';
+  });
+});
+</script>
+</body>
+</html>
